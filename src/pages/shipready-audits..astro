@@ -1,0 +1,592 @@
+---
+const issues = [
+  {
+    number: "01",
+    title: "Buttons and menus you can't reach by keyboard",
+    description: "Menus, popups, and product filters that work with a mouse but trap or skip keyboard users."
+  },
+  {
+    number: "02",
+    title: "Images with no description",
+    description: "Product photos and logos with missing or meaningless alt text, so screen reader users get no information."
+  },
+  {
+    number: "03",
+    title: "Forms that don't explain errors",
+    description: "Contact and checkout forms that show red text but never tell a screen reader what went wrong."
+  },
+  {
+    number: "04",
+    title: "Low-contrast text",
+    description: "Light grey text on white, or text over photos, that is hard to read for many people and in bright light."
+  },
+  {
+    number: "05",
+    title: "Videos without captions",
+    description: "Promotional and product videos with no captions or transcripts, shutting out deaf and hard-of-hearing customers."
+  },
+  {
+    number: "06",
+    title: "New pages that break old fixes",
+    description: "A new product or blog post added after launch brings back problems that were already solved."
+  }
+];
+
+const services = [
+  {
+    number: "01",
+    title: "Site audit",
+    description: "I test your key pages, including home, product or service pages, contact, and checkout or booking, using automated scanners plus keyboard and screen reader testing. You get a plain-language report with screenshots and a priority order."
+  },
+  {
+    number: "02",
+    title: "Fix guidance",
+    description: "For each issue, you see what to change and where, with notes for your platform, such as WordPress, Shopify, Wix, or Squarespace. If you'd like me to make the changes, that's available as an add-on."
+  },
+  {
+    number: "03",
+    title: "Monthly re-check",
+    description: "Each month I rescan your site and check new pages, then send a short summary of what changed and what needs attention."
+  }
+];
+
+const plans = [
+  {
+    name: "Site audit",
+    price: "From $300",
+    cadence: "one time",
+    description: "For a single site of up to about 10 key pages.",
+    features: [
+      "Automated and manual testing on key pages",
+      "Plain-language report with screenshots",
+      "Prioritized fix list",
+      "One review call"
+    ],
+    cta: "Book an audit",
+    featured: true
+  },
+  {
+    name: "Audit and monthly check",
+    price: "From $99",
+    cadence: "per month, after audit",
+    description: "For businesses adding pages or products regularly.",
+    features: [
+      "Everything in the site audit",
+      "Monthly rescan of key pages",
+      "Check of new pages and products",
+      "Short monthly summary by email"
+    ],
+    cta: "Start with an audit",
+    featured: false
+  },
+  {
+    name: "Fix add-on",
+    price: "Quoted",
+    cadence: "per task",
+    description: "If you'd rather I make the changes than handle them yourself.",
+    features: [
+      "Fixes agreed in writing before work starts",
+      "Changes tested before handover",
+      "Notes on what changed for your team"
+    ],
+    cta: "Ask about fixes",
+    featured: false
+  }
+];
+
+const faqs = [
+  {
+    question: "Will this stop someone from suing me?",
+    answer: "No one can promise that. A documented audit, a prioritized fix list, and regular checks show good-faith effort, which matters if a dispute arises. For legal questions, talk to a lawyer."
+  },
+  {
+    question: "Do I need to be technical to use the report?",
+    answer: "No. Each issue explains what a customer experiences and what to change, with screenshots. If you use WordPress, Shopify, Wix, or Squarespace, the notes mention the specific setting or plugin."
+  },
+  {
+    question: "Are you certifying my site as accessible?",
+    answer: "No. I report findings against WCAG 2.2 AA, and I'll say clearly which items I tested and which I didn't. Formal conformance reports for procurement are a separate service."
+  },
+  {
+    question: "Do you need access to my admin account?",
+    answer: "Only if you choose the fix add-on. For the audit, I test the public site and don't need login details."
+  },
+  {
+    question: "Can I cancel the monthly check?",
+    answer: "Yes, with notice set out in the agreement. You keep the audit report and fix list either way."
+  }
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Practical website accessibility audits for small businesses. Get a clear WCAG 2.2 AA report, prioritized fixes, and monthly checks." />
+    <meta name="theme-color" content="#f7f8f5" />
+    <title>Shipready Access | Website accessibility checks for small businesses</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Shipready Access home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Shipready<span class="brand-light">.Access</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#why">Why it matters</a>
+          <a href="#services">What you get</a>
+          <a href="#plans">Plans</a>
+          <a href="#approach">Our approach</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a class="button button-small button-dark nav-cta" href="#contact">Get a site check <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </nav>
+      <div class="mobile-nav" hidden>
+        <a href="#why">Why it matters</a>
+        <a href="#services">What you get</a>
+        <a href="#plans">Plans</a>
+        <a href="#approach">Our approach</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Get a site check ↗</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> WEBSITE ACCESSIBILITY FOR SMALL BUSINESSES</div>
+          <h1>Make your website work for <span>every customer.</span></h1>
+          <p class="hero-lede">Without an agency-sized bill.</p>
+          <p class="hero-description">Many customers use screen readers, keyboards, or zoom, and some websites quietly turn them away. I audit your site against WCAG 2.2 AA, explain each problem in plain language, and help you fix the ones that matter most, then keep an eye on it each month.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#contact">Get a site check <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#plans">See plans <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="promise"><span class="promise-icon" aria-hidden="true">✓</span><p><strong>Plain-language promise:</strong> I tell you what's broken, what it affects, and what to fix first. I don't sell a script that claims to make your site compliant, because none does.</p></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a website accessibility review">
+          <div class="visual-top"><span class="window-dots"><i></i><i></i><i></i></span><span>ACCESSIBILITY OVERVIEW</span><span class="visual-live"><i></i> LIVE REVIEW</span></div>
+          <div class="visual-body">
+            <div class="visual-score">
+              <div><span class="tiny-label">YOUR WEBSITE</span><strong>Better access.<br />More customers.</strong><p>A clearer experience for everyone.</p></div>
+              <div class="score-ring"><span>AA</span><small>WCAG 2.2</small></div>
+            </div>
+            <div class="check-list">
+              <div class="check-row"><span class="check-symbol good">✓</span><span>Keyboard navigation</span><b>Reviewed</b></div>
+              <div class="check-row"><span class="check-symbol good">✓</span><span>Image descriptions</span><b>Reviewed</b></div>
+              <div class="check-row"><span class="check-symbol warn">!</span><span>Form error messages</span><b>Needs work</b></div>
+              <div class="check-row"><span class="check-symbol good">✓</span><span>Colour contrast</span><b>Reviewed</b></div>
+            </div>
+            <div class="visual-note"><span aria-hidden="true">✳</span><div><strong>Clear next steps</strong><small>Prioritized fixes. No confusing jargon.</small></div><span class="note-arrow">↗</span></div>
+          </div>
+          <div class="visual-caption">A practical, human-led accessibility review.</div>
+          <span class="decor decor-one"></span><span class="decor decor-two"></span>
+        </div>
+        <div class="hero-bottom"><span>INDEPENDENT ACCESSIBILITY REVIEW</span><span>BUILT AROUND REAL PEOPLE, NOT JUST SCANNER SCORES</span><span>WCAG 2.2 AA GUIDANCE</span></div>
+      </section>
+
+      <section class="section section-muted" id="why">
+        <div class="shell">
+          <div class="section-heading">
+            <div><div class="eyebrow">01 / WHY IT MATTERS</div><h2>The problems I find on <span>small business sites.</span></h2></div>
+            <p>Most of these are fixable in an afternoon once someone shows you exactly where they are.</p>
+          </div>
+          <div class="issue-grid">
+            {issues.map((issue) => (
+              <article class="issue-card">
+                <span class="card-number">{issue.number}</span>
+                <div class="issue-icon" aria-hidden="true">
+                  {issue.number === "01" ? "⌨" : issue.number === "02" ? "▧" : issue.number === "03" ? "☷" : issue.number === "04" ? "◐" : issue.number === "05" ? "▷" : "↻"}
+                </div>
+                <h3>{issue.title}</h3>
+                <p>{issue.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="shell">
+          <div class="section-heading">
+            <div><div class="eyebrow">02 / WHAT YOU GET</div><h2>A clear report, practical fixes, <span>and a monthly check.</span></h2></div>
+            <p>Know what needs attention, why it matters, and what to do next.</p>
+          </div>
+          <div class="service-layout">
+            <div class="service-list">
+              {services.map((service) => (
+                <article class="service-item">
+                  <span class="service-number">{service.number}</span>
+                  <div><h3>{service.title}</h3><p>{service.description}</p></div>
+                  <span class="service-arrow" aria-hidden="true">↗</span>
+                </article>
+              ))}
+            </div>
+            <aside class="findings-card">
+              <div class="findings-header"><div><span class="tiny-label">SAMPLE REPORT</span><h3>Example findings</h3></div><span class="report-tag">SITE REVIEW</span></div>
+              <p class="findings-subtitle">From a local bakery's online order page</p>
+              <div class="finding">
+                <div class="finding-meta"><span class="severity high">HIGH</span><span>01 / FORMS</span></div>
+                <h4>Order form errors are not announced</h4>
+                <p>When a customer skips the pickup time, the error appears in red but a screen reader user hears nothing.</p>
+                <div class="fix"><strong>FIX</strong> Link the error message to the field and announce it when the form is submitted.</div>
+              </div>
+              <div class="finding">
+                <div class="finding-meta"><span class="severity medium">MEDIUM</span><span>02 / IMAGES</span></div>
+                <h4>Cake photos have the filename as alt text</h4>
+                <p>Screen readers read out "IMG_4421.jpg."</p>
+                <div class="fix"><strong>FIX</strong> Describe each photo briefly, such as "Three-tier chocolate cake with raspberries."</div>
+              </div>
+              <div class="finding finding-last">
+                <div class="finding-meta"><span class="severity low">LOW</span><span>03 / CONTRAST</span></div>
+                <h4>Grey text on the footer is hard to read</h4>
+                <p>The contrast ratio is below the WCAG 2.2 AA minimum for body text.</p>
+                <div class="fix"><strong>FIX</strong> Darken the footer text to a shade that passes.</div>
+              </div>
+              <p class="illustrative">Illustrative examples of common issues, not from a specific client.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pricing-section" id="plans">
+        <div class="shell">
+          <div class="section-heading">
+            <div><div class="eyebrow">03 / SIMPLE, TRANSPARENT PRICING</div><h2>Start with one audit, <span>then decide.</span></h2></div>
+            <p>Prices are starting points. I'll confirm your exact price after a short review of your site.</p>
+          </div>
+          <div class="pricing-grid">
+            {plans.map((plan) => (
+              <article class:list={["price-card", plan.featured && "price-featured"]}>
+                {plan.featured && <span class="popular-label">START HERE</span>}
+                <h3>{plan.name}</h3>
+                <div class="price">{plan.price}</div>
+                <div class="price-cadence">{plan.cadence}</div>
+                <p class="plan-description">{plan.description}</p>
+                <div class="plan-divider"></div>
+                <ul>
+                  {plan.features.map((feature) => <li><span aria-hidden="true">✓</span>{feature}</li>)}
+                </ul>
+                <a class:list={["button", plan.featured ? "button-dark" : "button-outline", "plan-button"]} href="#contact">{plan.cta} <span aria-hidden="true">↗</span></a>
+              </article>
+            ))}
+          </div>
+          <div class="platforms"><span>PLATFORMS I WORK WITH</span><div><b>WordPress</b><b>Shopify</b><b>Wix</b><b>Squarespace</b><b>Custom sites</b></div></div>
+        </div>
+      </section>
+
+      <section class="section approach-section" id="approach">
+        <div class="shell approach-layout">
+          <div class="approach-intro">
+            <div class="eyebrow">04 / HONEST ABOUT TOOLS</div>
+            <h2>Why I don't sell <span>an overlay.</span></h2>
+            <p>Accessibility overlays are scripts that promise compliance with one line of code. Disability advocates and regulators have criticized them, and the FTC took action against one vendor in 2025 over misleading claims.</p>
+            <a class="text-link" href="#contact">Get a human-led review <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="approach-points">
+            <article><span class="approach-icon" aria-hidden="true">⌁</span><div><h3>What automated scanners catch</h3><p>Scanners find roughly a third of accessibility issues, such as missing alt text, low contrast, and missing form labels. They're fast and useful, and I use them.</p></div></article>
+            <article><span class="approach-icon" aria-hidden="true">◎</span><div><h3>What needs a human</h3><p>Whether a menu makes sense with a keyboard, whether an error is clear when read aloud, and whether alt text is meaningful all need a person testing the site.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="shell faq-layout">
+          <div><div class="eyebrow">05 / FAQ</div><h2>Questions small business owners <span>ask.</span></h2><p class="faq-intro">A few straightforward answers before we get started.</p></div>
+          <div class="faq-list">
+            {faqs.map((faq, index) => (
+              <details class="faq-item" open={index === 0}>
+                <summary>{faq.question}<span aria-hidden="true"></span></summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="shell contact-inner">
+          <div class="contact-copy">
+            <div class="eyebrow eyebrow-light">06 / GET STARTED</div>
+            <h2>Find out where your <span>site stands.</span></h2>
+            <p>Send me your website address and the kind of business you run. I'll tell you what a site audit would cover and what it would cost.</p>
+          </div>
+          <a class="button button-light" href="mailto:hello@example.com?subject=Website%20accessibility%20site%20check">Email your website address <span aria-hidden="true">↗</span></a>
+          <p class="contact-note">Replace hello@example.com with your real email address before publishing.</p>
+          <div class="contact-decoration" aria-hidden="true">S.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span><span>Shipready<span class="brand-light">.Access</span></span></a>
+        <p>© 2026 Shipready Access. All rights reserved.<br />Independent accessibility review. Not a certification or legal advice.</p>
+        <a href="#top" class="back-top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector('.menu-toggle');
+      const mobileNav = document.querySelector('.mobile-nav');
+
+      menuButton?.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+        mobileNav.hidden = isOpen;
+      });
+
+      mobileNav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNav.hidden = true;
+          menuButton?.setAttribute('aria-expanded', 'false');
+          menuButton?.setAttribute('aria-label', 'Open navigation menu');
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  :global(body) { margin: 0; background: #f8f9f6; color: #1d2924; font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  :global(a) { color: inherit; text-decoration: none; }
+  :global(button) { font: inherit; }
+  .shell { width: min(1160px, calc(100% - 64px)); margin: 0 auto; }
+  .site-header { position: sticky; top: 0; z-index: 20; background: rgba(248,249,246,.92); backdrop-filter: blur(16px); border-bottom: 1px solid #e8ebe5; }
+  .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -.7px; white-space: nowrap; }
+  .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; background: #d9f078; color: #203127; font-size: 17px; }
+  .brand-light { color: #849087; font-weight: 500; }
+  .nav-links { display: flex; align-items: center; gap: 27px; color: #68736c; font-size: 12px; font-weight: 600; }
+  .nav-links a:hover, .back-top:hover { color: #6d842d; }
+  .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 22px; padding: 0 22px; border-radius: 7px; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
+  .button:hover { transform: translateY(-2px); }
+  .button-small { min-height: 42px; padding: 0 16px; font-size: 12px; }
+  .button-dark { background: #20352b; color: #fff; }
+  .button-dark:hover { background: #304b3c; }
+  .button-outline { border: 1px solid #cbd2c8; color: #27382f; background: transparent; }
+  .button-outline:hover { background: #eef1e9; }
+  .menu-toggle, .mobile-nav { display: none; }
+  .hero { padding-top: 88px; display: grid; grid-template-columns: 1.02fr .98fr; gap: 55px; align-items: center; }
+  .eyebrow { display: flex; align-items: center; gap: 9px; color: #73833f; font-size: 10px; font-weight: 700; letter-spacing: 1.35px; }
+  .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #a5c74e; box-shadow: 0 0 0 4px #eaf1d9; }
+  h1, h2, h3, h4, p { margin-top: 0; }
+  h1, h2 { font-family: 'Manrope', sans-serif; letter-spacing: -2.4px; }
+  h1 { max-width: 620px; margin: 24px 0 0; font-size: clamp(45px, 5.4vw, 69px); line-height: 1.06; font-weight: 700; }
+  h1 span, h2 span { color: #829d43; }
+  .hero-lede { margin: 7px 0 19px; color: #829d43; font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.8px; }
+  .hero-description { max-width: 550px; color: #69756e; font-size: 14px; line-height: 1.9; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+  .promise { display: flex; gap: 12px; max-width: 540px; margin-top: 32px; padding-top: 22px; border-top: 1px solid #e3e8df; }
+  .promise-icon { flex: 0 0 23px; width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; background: #e6efd0; color: #66852d; font-weight: 800; }
+  .promise p { margin: 0; color: #768078; font-size: 11px; line-height: 1.7; }
+  .promise strong { color: #334339; }
+  .hero-visual { position: relative; min-height: 450px; padding: 15px; border: 1px solid #dce4d5; border-radius: 15px; background: #eaf0e3; box-shadow: 0 25px 70px rgba(36,55,39,.09); }
+  .visual-top { height: 35px; display: flex; align-items: center; justify-content: space-between; color: #7b8879; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+  .window-dots { display: flex; gap: 4px; }
+  .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #b6c1ad; }
+  .visual-live { display: flex; align-items: center; gap: 5px; color: #66813c; }
+  .visual-live i { width: 5px; height: 5px; border-radius: 50%; background: #9bbd49; }
+  .visual-body { padding: 27px 26px 22px; border-radius: 9px; background: #fbfcf9; box-shadow: 0 10px 30px rgba(31,52,36,.06); }
+  .visual-score { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #edf0e9; }
+  .tiny-label { display: block; color: #89958a; font-size: 8px; font-weight: 700; letter-spacing: 1.3px; }
+  .visual-score strong { display: block; margin: 10px 0 7px; color: #26382e; font-family: 'Manrope', sans-serif; font-size: 25px; line-height: 1.18; letter-spacing: -.8px; }
+  .visual-score p { margin: 0; color: #89938a; font-size: 10px; }
+  .score-ring { width: 84px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 5px solid #dce9bb; border-right-color: #9ab64b; border-radius: 50%; transform: rotate(-25deg); }
+  .score-ring span, .score-ring small { transform: rotate(25deg); }
+  .score-ring span { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 800; }
+  .score-ring small { color: #89938a; font-size: 7px; }
+  .check-list { padding: 13px 0; }
+  .check-row { display: flex; align-items: center; gap: 10px; min-height: 39px; border-bottom: 1px solid #f0f2ed; color: #59665d; font-size: 10px; }
+  .check-row:last-child { border: 0; }
+  .check-row b { margin-left: auto; color: #8a958a; font-size: 9px; font-weight: 500; }
+  .check-symbol { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; font-size: 10px; font-weight: 800; }
+  .good { background: #e9f1d8; color: #718e37; }
+  .warn { background: #fff0d9; color: #bd8736; }
+  .visual-note { display: flex; align-items: center; gap: 10px; padding: 13px; border-radius: 6px; background: #f0f4e8; color: #78943e; }
+  .visual-note > span:first-child { font-size: 20px; }
+  .visual-note strong, .visual-note small { display: block; }
+  .visual-note strong { color: #405333; font-size: 10px; }
+  .visual-note small { margin-top: 3px; color: #87927d; font-size: 9px; }
+  .note-arrow { margin-left: auto; font-size: 16px; }
+  .visual-caption { padding: 13px 0 0; text-align: center; color: #788674; font-size: 9px; }
+  .decor { position: absolute; z-index: -1; border-radius: 50%; background: #cbdc9c; }
+  .decor-one { width: 45px; height: 45px; top: -17px; right: 35px; }
+  .decor-two { width: 17px; height: 17px; bottom: 20px; left: -10px; background: #9dbb5a; }
+  .hero-bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; padding: 27px 0 30px; margin-top: 30px; border-top: 1px solid #e4e9e1; color: #9aa398; font-size: 8px; font-weight: 700; letter-spacing: 1.15px; }
+  .section { padding: 105px 0; }
+  .section-muted { background: #f0f3ec; }
+  .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 42px; }
+  h2 { max-width: 650px; margin: 14px 0 0; font-size: clamp(34px, 4vw, 49px); line-height: 1.14; }
+  .section-heading > p { max-width: 300px; margin: 0 0 5px; color: #748077; font-size: 13px; line-height: 1.8; }
+  .issue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+  .issue-card { position: relative; min-height: 230px; padding: 25px 25px 23px; border: 1px solid #e1e7dc; border-radius: 8px; background: #fafbf8; transition: transform .2s, box-shadow .2s; }
+  .issue-card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(40,58,41,.06); }
+  .card-number { position: absolute; top: 25px; right: 25px; color: #a8b29e; font-size: 10px; }
+  .issue-icon { width: 37px; height: 37px; display: grid; place-items: center; margin-bottom: 23px; border-radius: 9px; background: #edf2e3; color: #728b3e; font-size: 19px; }
+  .issue-card h3 { max-width: 260px; margin-bottom: 9px; font-family: 'Manrope', sans-serif; font-size: 15px; letter-spacing: -.3px; }
+  .issue-card p { margin: 0; color: #78837b; font-size: 11px; line-height: 1.8; }
+  .service-layout { display: grid; grid-template-columns: 1fr .9fr; gap: 65px; align-items: start; }
+  .service-item { display: grid; grid-template-columns: 40px 1fr 20px; gap: 15px; padding: 25px 0; border-bottom: 1px solid #e5e9e2; }
+  .service-item:first-child { padding-top: 7px; }
+  .service-number { color: #8da64f; font-size: 11px; font-weight: 700; }
+  .service-item h3 { margin-bottom: 9px; font-family: 'Manrope', sans-serif; font-size: 18px; }
+  .service-item p { max-width: 450px; margin: 0; color: #78837b; font-size: 12px; line-height: 1.85; }
+  .service-arrow { color: #8b9a79; font-size: 16px; }
+  .findings-card { padding: 27px; border: 1px solid #e2e7de; border-radius: 9px; background: #f5f7f1; }
+  .findings-header { display: flex; align-items: center; justify-content: space-between; }
+  .findings-header h3 { margin: 7px 0 0; font-family: 'Manrope', sans-serif; font-size: 20px; }
+  .report-tag { padding: 6px 8px; border-radius: 3px; background: #e8eedc; color: #788b4b; font-size: 8px; font-weight: 700; letter-spacing: .8px; }
+  .findings-subtitle { margin: 9px 0 20px; color: #8a958a; font-size: 10px; }
+  .finding { padding: 17px 0; border-top: 1px solid #e3e8df; }
+  .finding-meta { display: flex; align-items: center; justify-content: space-between; color: #9aa397; font-size: 8px; font-weight: 700; letter-spacing: .8px; }
+  .severity { padding: 4px 7px; border-radius: 3px; font-size: 8px; }
+  .high { background: #fae8e1; color: #b65e43; }
+  .medium { background: #fff0d9; color: #a77a32; }
+  .low { background: #e8eedf; color: #728747; }
+  .finding h4 { margin: 10px 0 6px; font-family: 'Manrope', sans-serif; font-size: 12px; }
+  .finding p { margin: 0; color: #7d887e; font-size: 10px; line-height: 1.7; }
+  .fix { margin-top: 10px; padding: 9px 10px; border-radius: 4px; background: #eaf0e2; color: #66745c; font-size: 9px; line-height: 1.6; }
+  .fix strong { margin-right: 7px; color: #789440; font-size: 8px; letter-spacing: .7px; }
+  .finding-last { padding-bottom: 4px; }
+  .illustrative { margin: 15px 0 0; color: #a0a99e; font-size: 8px; font-style: italic; }
+  .pricing-section { background: #f0f3ec; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; align-items: stretch; }
+  .price-card { position: relative; display: flex; flex-direction: column; padding: 29px; border: 1px solid #dfe5da; border-radius: 8px; background: #fafbf8; }
+  .price-featured { border: 1.5px solid #8da64f; box-shadow: 0 12px 35px rgba(56,75,39,.07); }
+  .popular-label { position: absolute; top: -11px; left: 25px; padding: 5px 9px; border-radius: 3px; background: #dce9bc; color: #5e7530; font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+  .price-card h3 { margin: 0 0 20px; font-family: 'Manrope', sans-serif; font-size: 16px; }
+  .price { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 800; letter-spacing: -1.5px; }
+  .price-cadence { margin-top: 2px; color: #8a958a; font-size: 10px; }
+  .plan-description { min-height: 42px; margin: 17px 0 0; color: #78837b; font-size: 11px; line-height: 1.7; }
+  .plan-divider { height: 1px; margin: 21px 0; background: #e7ebe3; }
+  .price-card ul { display: grid; gap: 13px; margin: 0 0 27px; padding: 0; list-style: none; }
+  .price-card li { display: flex; gap: 9px; color: #657168; font-size: 10px; line-height: 1.5; }
+  .price-card li span { color: #819b45; font-weight: 800; }
+  .plan-button { width: 100%; margin-top: auto; min-height: 47px; }
+  .platforms { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 52px; padding-top: 26px; border-top: 1px solid #dfe5da; }
+  .platforms > span { color: #929d91; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
+  .platforms > div { display: flex; flex-wrap: wrap; gap: 30px; color: #637067; font-family: 'Manrope', sans-serif; font-size: 12px; }
+  .approach-section { background: #24392e; color: #f8faf4; }
+  .eyebrow-light { color: #b5ce7d; }
+  .approach-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 100px; align-items: center; }
+  .approach-intro h2 { margin-bottom: 22px; }
+  .approach-intro h2 span { color: #b5ce7d; }
+  .approach-intro > p { max-width: 450px; color: #c0cbc1; font-size: 12px; line-height: 1.9; }
+  .text-link { display: inline-flex; gap: 18px; align-items: center; margin-top: 12px; color: #d0e49c; font-size: 11px; font-weight: 700; }
+  .approach-points { display: grid; gap: 30px; }
+  .approach-points article { display: grid; grid-template-columns: 43px 1fr; gap: 17px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.13); }
+  .approach-points article:last-child { padding-bottom: 0; border: 0; }
+  .approach-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: rgba(215,235,171,.12); color: #c5dd8b; font-size: 20px; }
+  .approach-points h3 { margin: 3px 0 9px; font-family: 'Manrope', sans-serif; font-size: 16px; }
+  .approach-points p { max-width: 450px; margin: 0; color: #b7c4b9; font-size: 11px; line-height: 1.85; }
+  .faq-section { background: #fafbf8; }
+  .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px; }
+  .faq-layout h2 { font-size: clamp(33px, 3.5vw, 43px); }
+  .faq-intro { margin-top: 17px; color: #7b877d; font-size: 12px; }
+  .faq-item { border-bottom: 1px solid #e5e9e2; }
+  .faq-item:first-child { border-top: 1px solid #e5e9e2; }
+  .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 0; cursor: pointer; list-style: none; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary span { position: relative; flex: 0 0 20px; width: 20px; height: 20px; border: 1px solid #dce3d6; border-radius: 50%; }
+  .faq-item summary span::before, .faq-item summary span::after { content: ''; position: absolute; top: 9px; left: 5px; width: 8px; height: 1px; background: #71884a; }
+  .faq-item summary span::after { transform: rotate(90deg); transition: transform .2s; }
+  .faq-item[open] summary span::after { transform: rotate(0); }
+  .faq-item > p { max-width: 590px; margin: -4px 40px 20px 0; color: #78837b; font-size: 11px; line-height: 1.85; }
+  .contact-section { overflow: hidden; background: #dce9bd; }
+  .contact-inner { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px 50px; padding-top: 78px; padding-bottom: 72px; }
+  .contact-copy { max-width: 620px; }
+  .contact-copy h2 { margin: 15px 0; color: #25372c; }
+  .contact-copy h2 span { color: #6f8c39; }
+  .contact-copy p { max-width: 530px; margin: 0; color: #63715f; font-size: 12px; line-height: 1.8; }
+  .button-light { position: relative; z-index: 1; background: #24392e; color: white; }
+  .button-light:hover { background: #344d3b; }
+  .contact-note { grid-column: 2; margin: -10px 0 0; color: #77856d; font-size: 9px; text-align: center; }
+  .contact-decoration { position: absolute; right: 5%; bottom: -100px; color: rgba(255,255,255,.22); font-family: 'Manrope', sans-serif; font-size: 290px; font-weight: 800; letter-spacing: -25px; pointer-events: none; }
+  .footer { background: #1d3026; color: #dce5d9; }
+  .footer-inner { min-height: 105px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+  .footer-brand { color: #f5f7f1; }
+  .footer-brand .brand-light { color: #a5b2a4; }
+  .footer-inner > p { margin: 0; color: #9ba99b; font-size: 9px; line-height: 1.8; text-align: center; }
+  .back-top { color: #d0dfb0; font-size: 10px; font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .shell { width: min(100% - 44px, 700px); }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 10px; }
+    .nav-cta { display: none; }
+    .hero { gap: 30px; padding-top: 65px; }
+    .hero-visual { min-height: 410px; }
+    .visual-body { padding: 20px; }
+    .section { padding: 78px 0; }
+    .service-layout { gap: 30px; }
+    .approach-layout, .faq-layout { gap: 50px; }
+    .price-card { padding: 22px; }
+  }
+  @media (max-width: 680px) {
+    .shell { width: calc(100% - 40px); }
+    .nav { height: 68px; }
+    .nav-links { display: none; }
+    .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; border: 1px solid #dfe5da; border-radius: 6px; background: transparent; cursor: pointer; }
+    .menu-toggle span { width: 16px; height: 1.5px; margin: 0 auto; background: #314338; transition: transform .2s; }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+    .mobile-nav:not([hidden]) { display: grid; gap: 0; padding: 5px 20px 17px; border-top: 1px solid #e8ebe5; background: #f8f9f6; }
+    .mobile-nav a { padding: 12px 0; border-bottom: 1px solid #e9ede6; color: #5d6b61; font-size: 12px; }
+    .mobile-nav a:last-child { color: #6f8838; font-weight: 700; border: 0; }
+    .hero { grid-template-columns: 1fr; gap: 35px; padding-top: 55px; }
+    h1 { max-width: 520px; font-size: clamp(43px, 12vw, 58px); }
+    .hero-lede { font-size: 21px; }
+    .hero-description { font-size: 13px; }
+    .hero-visual { width: 100%; min-height: auto; }
+    .visual-body { padding: 20px 17px; }
+    .hero-bottom { flex-wrap: wrap; justify-content: flex-start; gap: 12px 22px; margin-top: 12px; font-size: 7px; }
+    .section { padding: 70px 0; }
+    .section-heading { display: block; margin-bottom: 30px; }
+    h2 { font-size: 36px; letter-spacing: -1.7px; }
+    .section-heading > p { margin-top: 15px; font-size: 12px; }
+    .issue-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .issue-card { min-height: 220px; padding: 18px; }
+    .card-number { top: 18px; right: 18px; }
+    .issue-card h3 { font-size: 13px; }
+    .issue-card p { font-size: 10px; }
+    .service-layout { grid-template-columns: 1fr; gap: 35px; }
+    .service-item { grid-template-columns: 30px 1fr 15px; gap: 10px; }
+    .findings-card { padding: 21px; }
+    .pricing-grid { grid-template-columns: 1fr; gap: 18px; }
+    .price-card { padding: 26px; }
+    .plan-description { min-height: auto; }
+    .platforms { display: block; margin-top: 38px; }
+    .platforms > div { gap: 15px 22px; margin-top: 20px; }
+    .approach-layout, .faq-layout { grid-template-columns: 1fr; gap: 38px; }
+    .approach-intro h2 { max-width: 430px; }
+    .faq-layout h2 { max-width: 440px; }
+    .contact-inner { grid-template-columns: 1fr; padding-top: 62px; padding-bottom: 55px; }
+    .contact-copy h2 { font-size: 39px; }
+    .contact-inner > .button { justify-self: start; }
+    .contact-note { grid-column: 1; margin: -7px 0 0; text-align: left; }
+    .contact-decoration { right: -10px; bottom: -60px; font-size: 190px; }
+    .footer-inner { min-height: auto; flex-wrap: wrap; justify-content: space-between; padding-top: 25px; padding-bottom: 25px; }
+    .footer-inner > p { order: 3; width: 100%; text-align: left; }
+  }
+  @media (max-width: 390px) {
+    .issue-grid { grid-template-columns: 1fr; }
+    .issue-card { min-height: 185px; }
+    .hero-actions .button { flex: 1; padding: 0 13px; gap: 10px; }
+    .visual-score strong { font-size: 21px; }
+    .score-ring { width: 72px; height: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
