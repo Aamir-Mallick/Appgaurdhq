@@ -28,6 +28,34 @@ const faqs = [
   { q: "What do you need from me to start?", a: "Read access to your repository, a staging environment or test credentials, and written confirmation of which areas are in scope. I'll send a short scope document for you to sign before any work begins." },
   { q: "Which tools do you review?", a: "Apps built with Lovable, Bolt, Replit, Cursor, and similar tools, plus common backends such as Supabase, Firebase, and Node.js APIs. If your stack is unusual, tell me in the call and I'll say whether I can review it well." }
 ];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://appguardhq.com/#organization",
+      "name": "AppGuardHQ",
+      "url": "https://appguardhq.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://appguardhq.com/#website",
+      "url": "https://appguardhq.com/",
+      "name": "AppGuardHQ",
+      "publisher": { "@id": "https://appguardhq.com/#organization" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://appguardhq.com/#security-audit-service",
+      "name": "AI App Security Audit and Production Readiness Review",
+      "serviceType": "Application security review and production readiness assessment",
+      "provider": { "@id": "https://appguardhq.com/#organization" },
+      "url": "https://appguardhq.com/",
+      "description": "Independent security and production-readiness reviews for applications built with Lovable, Replit, Bolt, Cursor and other AI-assisted development tools."
+    }
+  ]
+};
+
 ---
 
 <html lang="en">
@@ -45,13 +73,11 @@ const faqs = [
   <!-- Essential SEO -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>
-    AI App Security Audits & Launch Readiness | AppGuardHQ
-  </title>
+  <title>AI App Security Audit & Production Readiness | AppGuardHQ</title>
 
   <meta
     name="description"
-    content="Independent security and production-readiness audits for apps built with Lovable, Replit and other AI tools. Find vulnerabilities and launch risks before release."
+    content="Independent AI app security audits and production-readiness reviews for apps built with Lovable, Replit, Bolt and other AI tools. Find launch risks before release."
   />
 
   <link rel="canonical" href="https://appguardhq.com/" />
@@ -65,11 +91,11 @@ const faqs = [
   <meta property="og:site_name" content="AppGuardHQ" />
   <meta
     property="og:title"
-    content="AI App Security Audits & Launch Readiness | AppGuardHQ"
+    content="AI App Security Audit & Production Readiness | AppGuardHQ"
   />
   <meta
     property="og:description"
-    content="Find security vulnerabilities and production risks in your AI-built application before launch. Independent reviews for Lovable, Replit and other AI-built apps."
+    content="Independent security reviews for AI-built applications. Identify access-control gaps, exposed data and production risks before launch."
   />
   <meta property="og:url" content="https://appguardhq.com/" />
   <meta property="og:locale" content="en_US" />
@@ -85,15 +111,18 @@ const faqs = [
     content="Independent security and production-readiness audits for AI-built applications."
   />
 
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
 </head>
 
 
   <body>
-    <header class="header">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="header" id="top">
       <nav class="nav wrap" aria-label="Main navigation">
         <a class="logo" href="#top"><span class="logo-mark">A</span><span>App Guardhq<span class="logo-muted">.</span></span></a>
         <div class="nav-links">
-          <a href="#problems">Problems</a>
+          <a href="#platforms">Platforms</a><a href="#problems">Risks</a>
           <a href="#process">Process</a>
           <a href="#sample">Sample report</a>
           <a href="#pricing">Pricing</a>
@@ -103,16 +132,16 @@ const faqs = [
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
       </nav>
       <div class="mobile-menu" hidden>
-        <a href="#problems">Problems</a><a href="#process">Process</a><a href="#sample">Sample report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Book a call ↗</a>
+        <a href="#platforms">Platforms</a><a href="#problems">Risks</a><a href="#process">Process</a><a href="#sample">Sample report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Book a call ↗</a>
       </div>
     </header>
 
-    <main id="top">
+    <main id="main-content">
       <section class="hero wrap">
         <div class="hero-copy">
           <div class="eyebrow"><span class="pulse"></span> PRODUCTION READINESS REVIEWS FOR AI-BUILT APPS</div>
-          <h1>Find the risks in your AI-built app <em>before your users or investors do.</em></h1>
-          <p class="hero-description">Lovable, Bolt, Replit, and Cursor get your product running fast. They rarely catch exposed data, broken access rules, or fragile code. I review your app, explain what's dangerous in plain language, and give you a prioritized fix list.</p>
+          <h1>AI app security audits <em>before you launch.</em></h1>
+          <p class="hero-description">Built with Lovable, Replit, Bolt, or Cursor? An independent security and production-readiness review can uncover exposed data, broken access rules, payment risks, and fragile code before real users depend on your app. Get a prioritized report in plain language, with practical next steps.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#contact">Book a 20-minute call <span>↗</span></a>
             <a class="button button-quiet" href="#sample">See a sample report <span>↓</span></a>
@@ -142,10 +171,41 @@ const faqs = [
         <div class="hero-foot"><span>INDEPENDENT ENGINEERING REVIEW</span><span>SECURITY · RELIABILITY · CODE QUALITY</span><span>BUILT FOR FOUNDERS WHO SHIP FAST</span></div>
       </section>
 
+
+      <section class="section platforms" id="platforms">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">01 / PLATFORMS I REVIEW</div>
+              <h2>Security reviews for <em>AI-built applications.</em></h2>
+            </div>
+            <p>The tool that helped you build quickly does not replace a security review of the application you are about to launch.</p>
+          </div>
+          <div class="platform-grid">
+            <article class="platform-card">
+              <span class="platform-index">01</span>
+              <h3>Lovable app security audit</h3>
+              <p>Review authentication, Supabase policies, database access, secrets, and the server-side checks behind your Lovable app.</p>
+            </article>
+            <article class="platform-card">
+              <span class="platform-index">02</span>
+              <h3>Replit app security audit</h3>
+              <p>Review API routes, environment variables, authorization, data handling, and deployment risks in your Replit application.</p>
+            </article>
+            <article class="platform-card">
+              <span class="platform-index">03</span>
+              <h3>Bolt, Cursor and other AI tools</h3>
+              <p>Assess the application itself, including its backend, database rules, payment flows, validation, and maintainability.</p>
+            </article>
+          </div>
+          <p class="platform-note">Reviews are scoped to the application and access provided. Tool-specific coverage depends on the app's architecture and deployment.</p>
+        </div>
+      </section>
+
       <section class="section problems" id="problems">
         <div class="wrap">
           <div class="section-head">
-            <div><div class="eyebrow">01 / WHAT I CHECK</div><h2>The problems that show up <em>after launch.</em></h2></div>
+            <div><div class="eyebrow">02 / WHAT I CHECK</div><h2>The problems that show up <em>after launch.</em></h2></div>
             <p>These are the failures I see most often in apps built quickly with AI tools.</p>
           </div>
           <div class="problem-grid">
@@ -163,7 +223,7 @@ const faqs = [
       <section class="section process" id="process">
         <div class="wrap">
           <div class="section-head">
-            <div><div class="eyebrow">02 / HOW IT WORKS</div><h2>Three steps, each with <em>a clear yes or no.</em></h2></div>
+            <div><div class="eyebrow">03 / HOW IT WORKS</div><h2>Three steps, each with <em>a clear yes or no.</em></h2></div>
             <p>You always know what you're paying for and what you'll get before you commit to the next step.</p>
           </div>
           <div class="steps">
@@ -175,7 +235,7 @@ const faqs = [
       <section class="section sample" id="sample">
         <div class="wrap">
           <div class="section-head">
-            <div><div class="eyebrow">03 / SAMPLE REPORT EXCERPT</div><h2>This is what <em>you'd receive.</em></h2></div>
+            <div><div class="eyebrow">04 / SAMPLE REPORT EXCERPT</div><h2>This is what <em>you'd receive.</em></h2></div>
             <p>Each finding explains the risk, how serious it is, and what to do next. Names and details here are illustrative.</p>
           </div>
           <div class="report">
@@ -204,7 +264,7 @@ const faqs = [
       <section class="section pricing" id="pricing">
         <div class="wrap">
           <div class="section-head">
-            <div><div class="eyebrow">04 / PRICING</div><h2>Start small, <em>decide with evidence.</em></h2></div>
+            <div><div class="eyebrow">05 / PRICING</div><h2>Start small, <em>decide with evidence.</em></h2></div>
             <p>Pricing depends on how large the app is and which areas you want reviewed. The diagnostic is the only commitment you need to make first.</p>
           </div>
           <article class="price-card">
@@ -242,18 +302,18 @@ const faqs = [
             <div class="about-stamp"><span>5+</span><small>YEARS<br />BUILDING</small></div>
           </div>
           <div class="about-copy">
-            <div class="eyebrow">05 / ABOUT</div>
+            <div class="eyebrow">06 / ABOUT</div>
             <h2>Built by a frontend engineer, <em>for founders who ship fast.</em></h2>
             <p>I've spent over five years building customer-facing web applications with React, Next.js, and TypeScript, including checkout flows, payment integrations, role-based access, and frontend test setups. I know how these products behave under real traffic and where they tend to break.</p>
             <p>My approach is to tell you what matters and why, not to sell you a rebuild. If the app is in good shape, the report will say so.</p>
-            <a class="text-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a>
+            <a class="text-link" href="mailto:aamirmallick71@gmail.com?subject=AppGuardHQ%20Security%20Review">Get in touch <span>↗</span></a>
           </div>
         </div>
       </section>
 
       <section class="section faq" id="faq">
         <div class="wrap faq-layout">
-          <div><div class="eyebrow">06 / FAQ</div><h2>Questions <em>founders ask.</em></h2><p>Clear answers before you hand over a repository or book a review.</p></div>
+          <div><div class="eyebrow">07 / FAQ</div><h2>Questions <em>founders ask.</em></h2><p>Clear answers before you hand over a repository or book a review.</p></div>
           <div class="faq-list">
             {faqs.map((faq, i) => <details class="faq-item" open={i === 0}><summary>{faq.q}<span></span></summary><p>{faq.a}</p></details>)}
           </div>
@@ -263,7 +323,7 @@ const faqs = [
     
 <section class="contact" id="contact">
   <div class="wrap contact-inner">
-    <div class="eyebrow">07 / GET STARTED</div>
+    <div class="eyebrow">08 / GET STARTED</div>
 
     <div class="contact-grid">
       <div>
@@ -328,6 +388,8 @@ const faqs = [
   :global(html){scroll-behavior:smooth;scroll-padding-top:85px}
   :global(body){margin:0;background:#101713;color:#e9eee7;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
   :global(a){color:inherit;text-decoration:none}
+  .skip-link{position:absolute;left:16px;top:-60px;z-index:100;padding:12px 16px;border-radius:4px;background:#c4ed79;color:#172119;font-size:12px;font-weight:700}
+  .skip-link:focus{top:12px}
   .wrap{width:min(1120px,calc(100% - 64px));margin:0 auto}
   .header{position:sticky;top:0;z-index:30;background:rgba(16,23,19,.94);backdrop-filter:blur(14px);border-bottom:1px solid #29332c}
   .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -398,6 +460,13 @@ const faqs = [
   .problem-icon{width:34px;height:34px;display:grid;place-items:center;margin-bottom:20px;border:1px solid #3d5138;border-radius:5px;background:#233222;color:#c4ed79;font-size:17px}
   .problem-card h3{max-width:265px;margin:0 0 9px;font-size:14px;line-height:1.4;letter-spacing:-.3px}
   .problem-card p{margin:0;color:#94a197;font-size:10px;line-height:1.8}
+  .platforms{background:#101713}
+  .platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .platform-card{position:relative;min-height:190px;padding:25px;border:1px solid #354438;border-radius:6px;background:linear-gradient(145deg,#1b2920,#151e18)}
+  .platform-index{color:#c4ed79;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px}
+  .platform-card h3{margin:24px 0 10px;font-size:16px;line-height:1.35;letter-spacing:-.4px}
+  .platform-card p{margin:0;color:#9aa69b;font-size:10px;line-height:1.85}
+  .platform-note{margin:17px 0 0;color:#78877b;font-size:9px;line-height:1.7}
   .process{background:#101713}
   .steps{border-top:1px solid #334037}
   .step{display:grid;grid-template-columns:75px 1fr 25px;gap:20px;align-items:start;padding:27px 0;border-bottom:1px solid #334037}
@@ -508,6 +577,8 @@ const faqs = [
     .section-head{display:block;margin-bottom:28px}
     .section-head h2,.about-copy h2,.faq-layout h2,.contact h2{font-size:36px;letter-spacing:-1.6px}
     .section-head>p{margin-top:14px}
+    .platform-grid{grid-template-columns:1fr 1fr;gap:9px}
+    .platform-card{min-height:185px;padding:19px}
     .problem-grid{grid-template-columns:1fr 1fr;gap:9px}
     .problem-card{min-height:210px;padding:17px}
     .problem-letter{top:17px;right:17px}
@@ -529,7 +600,9 @@ const faqs = [
     .footer-inner>p{order:3;width:100%;text-align:left}
   }
   @media(max-width:390px){
-    .problem-grid{grid-template-columns:1fr}.problem-card{min-height:175px}
+    .platform-grid,.problem-grid{grid-template-columns:1fr}
+    .platform-card{min-height:0}
+    .problem-card{min-height:175px}
     .hero-actions .button{padding:0 12px;gap:10px;font-size:10px}
     .window-bar{font-size:6px}.art-content{padding:17px}
   }
