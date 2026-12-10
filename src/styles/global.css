@@ -139,3 +139,10 @@ h3{letter-spacing:-.025em}
 .project-focus strong{color:#e0e9dc}
 .project-disclaimer{margin:20px 0 0;color:#7f8d80;font-size:10px;line-height:1.7}
 @media(max-width:680px){.project-grid{grid-template-columns:1fr}}
+
+.project-grid-compact{grid-template-columns:repeat(3,minmax(0,1fr))}
+.project-grid-compact .project-card{padding:21px}
+.project-grid-compact .project-card h3{margin:14px 0 8px}
+.project-grid-compact .project-tags{gap:6px;margin:14px 0 0}
+@media(max-width:900px){.project-grid-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.project-grid-compact{grid-template-columns:1fr}}
