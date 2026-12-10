@@ -128,3 +128,14 @@ h3{letter-spacing:-.025em}
 @media(max-width:680px){.wrap{width:calc(100% - 40px)}.nav{height:68px}.nav-links,.nav-cta{display:none}.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;border:1px solid #3a483d;border-radius:5px;background:transparent}.menu-toggle span{width:16px;height:1px;margin:auto;background:#e1e9df}.mobile-menu:not([hidden]){display:grid;padding:8px 20px 16px;border-top:1px solid var(--line);background:#111a14}.mobile-menu a{padding:12px 0;border-bottom:1px solid #29362d;color:#b6c1b5;font-size:12px}.mobile-menu a:last-child{color:var(--accent);border:0;font-weight:700}.hero{grid-template-columns:1fr;padding-top:65px}.hero-proof{flex-wrap:wrap;justify-content:flex-start;font-size:8px}.section{padding:68px 0}.section-head{display:block}.section-head>p{margin-top:14px}.card-grid,.risk-grid{grid-template-columns:1fr 1fr}.card{padding:19px}.finding{grid-template-columns:25px 1fr;padding:18px}.finding-effort{grid-column:2}.pricing-card{grid-template-columns:1fr;gap:25px;padding:23px}.included{padding:22px 0 0;border-left:0;border-top:1px solid var(--line)}.trust-strip{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr;gap:30px}.footer-main{flex-wrap:wrap}.footer-links{order:3;width:100%}.footer-bottom{flex-direction:column;gap:9px}.page-hero{padding:65px 0 35px}}
 @media(max-width:390px){.card-grid,.risk-grid{grid-template-columns:1fr}.hero-actions .button{width:100%}.panel-grid{grid-template-columns:1fr 1fr}.report-head{padding:18px}.sample-badge{font-size:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project-card{padding:25px;border:1px solid var(--line);border-radius:7px;background:linear-gradient(145deg,#17231b,#111a14)}
+.project-card h3{margin:18px 0 9px;font-size:20px}
+.project-card>p{margin:0;color:var(--muted);font-size:12px;line-height:1.85}
+.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.project-tags span{padding:6px 9px;border:1px solid #344438;border-radius:20px;color:#c2d0c0;font:9px "DM Mono",monospace;text-transform:uppercase}
+.project-card .project-focus{padding-top:13px;border-top:1px solid var(--line)}
+.project-focus strong{color:#e0e9dc}
+.project-disclaimer{margin:20px 0 0;color:#7f8d80;font-size:10px;line-height:1.7}
+@media(max-width:680px){.project-grid{grid-template-columns:1fr}}
