@@ -29,16 +29,18 @@ const faqs = [
   { q: "What does the starting price include?", a: "The launch-readiness diagnostic starts at $500 for a suitable, bounded application. Final scope and price are confirmed after understanding the app's size, architecture and requested coverage." },
   { q: "Is this a penetration test or certification?", a: "The service is an independent application review with a defined scope. It is not a formal certification, compliance attestation or substitute for a specialist penetration test where one is required." },
 ];
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) };
 ---
-<BaseLayout title="AppGuardHQ | Application Security & Production Readiness" description="Independent application security reviews and production-readiness assessments for modern software teams. Find access-control, data exposure and release risks before launch.">
+<BaseLayout title="AI App Security Audits | Lovable, Replit & More | AppGuardHQ" description="Independent security and production-readiness reviews for apps built with Lovable, Replit, Bolt, Cursor and similar AI tools. Get clear findings before launch.">
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <Header />
   <main id="main-content">
     <section class="hero wrap">
       <div>
         <div class="eyebrow">Application security · Production readiness</div>
-        <h1>Your application deserves more than a <em>successful build.</em></h1>
-        <p class="lead">Independent application security reviews for modern software teams. Identify access-control gaps, exposed data and release risks before customers depend on your product.</p>
+        <h1>AI-built apps deserve more than a <em>successful build.</em></h1>
+        <p class="lead">AppGuardHQ reviews apps built with Lovable, Replit, Bolt, Cursor and similar AI-assisted tools—checking the application behind the generated interface for access-control gaps, exposed data, unsafe integrations and release risks before real customers depend on it.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="/contact/">Request an assessment <span>↗</span></a>
           <a class="button button-secondary" href="#sample">Explore a sample report <span>↓</span></a>
@@ -56,7 +58,7 @@ const faqs = [
         </div>
         <div class="panel-bottom"><span>DEFINED SCOPE · DOCUMENTED FINDINGS</span><span>↗</span></div>
       </div>
-      <div class="hero-proof"><span>INDEPENDENT APPLICATION REVIEWS</span><span>SECURITY · RELIABILITY · READINESS</span><span>BUILT FOR MODERN SOFTWARE TEAMS</span></div>
+      <div class="hero-proof"><span>LOVABLE · REPLIT · BOLT · CURSOR</span><span>SUPABASE · FIREBASE · NODE.JS</span><span>SECURITY · RELIABILITY · READINESS</span></div>
     </section>
 
     <section class="section section-alt" id="services">

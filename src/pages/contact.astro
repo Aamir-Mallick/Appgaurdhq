@@ -3,19 +3,85 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-const subject = encodeURIComponent("AppGuardHQ assessment enquiry");
-const body = encodeURIComponent("Hello AppGuardHQ,\n\nI'd like to discuss an application review.\n\nApplication URL:\nPlatform / stack:\nWhat I would like reviewed:\nTarget launch date:\nAdditional context:\n\nThank you.");
 ---
-<BaseLayout title="Contact AppGuardHQ | Request an Assessment" description="Contact AppGuardHQ to discuss an application security review or production-readiness assessment." canonical="https://appguardhq.com/contact/">
-  <a class="skip-link" href="#main-content">Skip to content</a><Header />
+<BaseLayout title="Request an AI App Security Assessment | AppGuardHQ" description="Tell AppGuardHQ about your Lovable, Replit, Bolt, Cursor or custom application and request a scoped security and production-readiness review." canonical="https://appguardhq.com/contact/">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <Header />
   <main id="main-content">
-    <section class="page-hero wrap"><div class="eyebrow">CONTACT APPGUARDHQ</div><h1>Let's understand what you're <em>building.</em></h1><p class="lead">Share a little about your application and the review you need. The next step is to confirm whether the work is a fit and define a safe, specific scope.</p></section>
-    <section class="content-section"><div class="wrap content-narrow">
-      <h2>What to include in your enquiry</h2>
-      <ul><li>Application URL or a short product description.</li><li>Development platform and technology stack.</li><li>Whether the app is in development, staging or production.</li><li>The areas you want reviewed, such as authentication, database access, APIs or payments.</li><li>Your target launch date and any constraints.</li></ul>
-      <h2>Start the conversation</h2>
-      <p>Use the email link below. It opens a pre-filled enquiry template in your email application. Please do not send passwords, production credentials, customer data or private keys by email.</p>
-      <div class="service-cta"><h3>Request an application assessment</h3><p>For security, access requirements and any file sharing will be agreed separately after the initial discussion.</p><a class="button button-primary" href={"mailto:contact@appguardhq.com?subject="+subject+"&body="+body}>Email AppGuardHQ ↗</a><p><a href="mailto:contact@appguardhq.com">contact@appguardhq.com</a></p></div>
-    </div></section>
-  </main><Footer />
+    <section class="page-hero wrap">
+      <div class="eyebrow">CONTACT APPGUARDHQ</div>
+      <h1>Tell us what you're <em>building.</em></h1>
+      <p class="lead">Share a few details about your application and what you want reviewed. AppGuardHQ will use this information to assess fit and propose a clear scope before any work begins.</p>
+    </section>
+    <section class="content-section">
+      <div class="wrap contact-layout">
+        <div class="contact-intro">
+          <h2>Request an assessment</h2>
+          <p>Most enquiries take just a few minutes. You do not need to share source code or grant access at this stage.</p>
+          <ul>
+            <li>Tell us which platform and backend you use.</li>
+            <li>Describe the parts of the app you are concerned about.</li>
+            <li>We will follow up to discuss fit, scope and timing.</li>
+          </ul>
+          <p class="security-note"><strong>Keep it safe:</strong> Do not submit passwords, private keys, API tokens, production credentials, customer records or other sensitive data through this form.</p>
+          <p class="contact-email">Prefer email? <a href="mailto:contact@appguardhq.com">contact@appguardhq.com</a></p>
+        </div>
+        <form class="assessment-form" name="assessment-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
+          <input type="hidden" name="form-name" value="assessment-enquiry" />
+          <p class="form-honeypot"><label>Leave this field empty <input name="bot-field" autocomplete="off" tabindex="-1" /></label></p>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Your name <span aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Work email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="form-field">
+              <label for="company">Company / project name</label>
+              <input id="company" name="company" type="text" autocomplete="organization" />
+            </div>
+            <div class="form-field">
+              <label for="website">Application URL</label>
+              <input id="website" name="website" type="url" placeholder="https://" />
+            </div>
+            <div class="form-field">
+              <label for="platform">How was it built? <span aria-hidden="true">*</span></label>
+              <select id="platform" name="platform" required>
+                <option value="">Select a platform</option>
+                <option>Lovable</option>
+                <option>Replit</option>
+                <option>Bolt</option>
+                <option>Cursor</option>
+                <option>Custom / other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="stage">Current stage</label>
+              <select id="stage" name="stage">
+                <option value="">Select current stage</option>
+                <option>In development</option>
+                <option>Staging / pre-launch</option>
+                <option>Live with users</option>
+                <option>Planning / prototype</option>
+              </select>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="scope">What would you like reviewed? <span aria-hidden="true">*</span></label>
+              <textarea id="scope" name="scope" rows="5" required placeholder="For example: login and permissions, Supabase database rules, payments, API security, or a general pre-launch review."></textarea>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="timeline">Target launch date or preferred timing</label>
+              <input id="timeline" name="timeline" type="text" placeholder="For example: within 2 weeks" />
+            </div>
+          </div>
+          <label class="consent-row"><input type="checkbox" name="privacy-consent" value="yes" required /><span>I agree that AppGuardHQ may use these details to respond to my enquiry. See the <a href="/privacy/">Privacy Policy</a>. <span aria-hidden="true">*</span></span></label>
+          <button class="button button-primary form-submit" type="submit">Send assessment enquiry <span aria-hidden="true">↗</span></button>
+          <p class="form-disclaimer">Submitting this form does not create an engagement or authorize testing. Scope and permission are agreed separately in writing.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <Footer />
 </BaseLayout>
