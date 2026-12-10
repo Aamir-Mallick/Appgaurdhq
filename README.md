@@ -68,18 +68,3 @@ npm run preview
 ## Contact
 
 contact@appguardhq.com
-
-
-## Assessment enquiries
-
-The `/contact/` page uses Netlify Forms (form name: `assessment-enquiry`). Submissions are collected in the Netlify site dashboard; they are not automatically delivered to the contact mailbox unless notifications are configured in Netlify.
-
-After deploying a change that adds or modifies the form:
-
-1. Open the Netlify site dashboard and go to **Forms**.
-2. Enable **form detection** if it is not already enabled.
-3. Confirm the `assessment-enquiry` form appears after the deploy.
-4. Configure email notifications for new submissions.
-5. Send a real test submission and verify the thank-you redirect.
-
-The form intentionally does not accept file uploads or credentials. Ask prospective clients not to send passwords, API keys, production credentials or customer data through the enquiry form.
