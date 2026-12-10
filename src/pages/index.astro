@@ -31,7 +31,7 @@ const faqs = [
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) };
 ---
-<BaseLayout title="AI App Security Audits | Lovable, Replit & More | AppGuardHQ" description="Independent security and production-readiness reviews for apps built with Lovable, Replit, Bolt, Cursor and similar AI tools. Get clear findings before launch.">
+<BaseLayout title="AI App Security Audit for Lovable, Replit & Bolt | AppGuardHQ" description="Independent AI app security audits for Lovable, Replit, Bolt and Cursor apps. Review authentication, data access, APIs and payment flows before launch.">
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <Header />
@@ -39,8 +39,8 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
     <section class="hero wrap">
       <div>
         <div class="eyebrow">Application security · Production readiness</div>
-        <h1>AI-built apps deserve more than a <em>successful build.</em></h1>
-        <p class="lead">AppGuardHQ reviews apps built with Lovable, Replit, Bolt, Cursor and similar AI-assisted tools—checking the application behind the generated interface for access-control gaps, exposed data, unsafe integrations and release risks before real customers depend on it.</p>
+        <h1>AI app security audits before your <em>product goes live.</em></h1>
+        <p class="lead">AppGuardHQ provides independent security reviews for applications built with Lovable, Replit, Bolt, Cursor and similar AI-assisted tools. We examine the application behind the generated interface—including authentication, access controls, data exposure, APIs and integrations—so founders can make more informed decisions before launch.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="/contact/">Request an assessment <span>↗</span></a>
           <a class="button button-secondary" href="#sample">Explore a sample report <span>↓</span></a>
@@ -63,7 +63,7 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
 
     <section class="section section-alt" id="services">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">01 / SERVICES</div><h2>Security reviews for the <em>way software is built today.</em></h2></div><p>AI-assisted development can accelerate delivery. An independent review helps teams understand whether the resulting application is ready for real users.</p></div>
+        <div class="section-head"><div><div class="eyebrow">01 / SERVICES</div><h2>AI app security reviews for the <em>way software is built today.</em></h2></div><p>Building with AI tools can accelerate delivery. An independent AI application security review helps founders understand important risks in the resulting product before real customers rely on it.</p></div>
         <div class="card-grid">
           <article class="card"><span class="card-index">01 / APPLICATION</span><h3>AI-built application audits</h3><p>Review applications built with Lovable, Bolt, Replit, Cursor and similar development tools.</p><p><a class="text-link" href="/services/ai-built-app-audit/">Explore service ↗</a></p></article>
           <article class="card"><span class="card-index">02 / PLATFORM</span><h3>Backend and database reviews</h3><p>Assess relevant API boundaries, database access policies, storage permissions and secret handling.</p><p><a class="text-link" href="/services/supabase-security-review/">Explore service ↗</a></p></article>
@@ -74,14 +74,14 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
 
     <section class="section" id="risks">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">02 / REVIEW AREAS</div><h2>Know what could go wrong <em>before it matters.</em></h2></div><p>Every engagement is scoped to the architecture and access available. These are common areas that may be included in a review.</p></div>
+        <div class="section-head"><div><div class="eyebrow">02 / REVIEW AREAS</div><h2>Understand application risks <em>before launch.</em></h2></div><p>Every engagement is scoped to the architecture and access available. These are common areas that may be included in a review.</p></div>
         <div class="risk-grid">{risks.map((risk)=><article class="risk-card"><div class="risk-icon">{risk.icon}</div><h3>{risk.title}</h3><p>{risk.text}</p></article>)}</div>
       </div>
     </section>
 
     <section class="section section-alt" id="process">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">03 / METHODOLOGY</div><h2>A defined process. <em>No guesswork.</em></h2></div><p>Scope and expectations are agreed before access is provided or review work begins.</p></div>
+        <div class="section-head"><div><div class="eyebrow">03 / METHODOLOGY</div><h2>A clear security review process. <em>No guesswork.</em></h2></div><p>Scope and expectations are agreed before access is provided or review work begins.</p></div>
         <div class="steps">{steps.map((step)=><article class="step"><span class="step-number">{step.n}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div>
       </div>
     </section>
@@ -138,7 +138,7 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
       <div class="wrap faq-grid"><div><div class="eyebrow">07 / FAQ</div><h2>Questions teams <em>often ask.</em></h2><p class="lead">Clear expectations before a repository or test environment is shared.</p></div><div>{faqs.map((faq)=><details class="faq-item"><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</div></div>
     </section>
 
-    <section class="cta-band"><div class="wrap"><div class="eyebrow">START A CONVERSATION</div><h2>Build with speed. Make decisions with <em>confidence.</em></h2><p>Tell AppGuardHQ what you're building, which technologies are involved and what you want reviewed. We'll help determine whether the engagement is a fit and define a sensible scope.</p><a class="button" href="/contact/">Request an assessment ↗</a></div></section>
+    <section class="cta-band"><div class="wrap"><div class="eyebrow">START A CONVERSATION</div><h2>Build with AI. Launch with <em>more confidence.</em></h2><p>Tell AppGuardHQ what you're building, which technologies are involved and what you want reviewed. We'll help determine whether the engagement is a fit and define a sensible scope.</p><a class="button" href="/contact/">Request an assessment ↗</a></div></section>
   </main>
   <Footer />
 </BaseLayout>
