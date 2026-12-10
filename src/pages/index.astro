@@ -31,7 +31,7 @@ const faqs = [
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) };
 ---
-<BaseLayout title="AI App Security Audits | Lovable, Replit & More | AppGuardHQ" description="Independent security and production-readiness reviews for apps built with Lovable, Replit, Bolt, Cursor and similar AI tools. Get clear findings before launch.">
+<BaseLayout title="AI App Security Audit for Lovable, Replit & Bolt | AppGuardHQ" description="Independent AI app security audits for Lovable, Replit, Bolt and Cursor apps. Review authentication, data access, APIs and payment flows before launch.">
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <Header />
