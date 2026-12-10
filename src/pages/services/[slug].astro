@@ -7,8 +7,11 @@ import { services } from "../../data/services";
 export function getStaticPaths() { return Object.keys(services).map((slug)=>({params:{slug},props:{service:services[slug]}})); }
 const { service } = Astro.props;
 const title = service.title;
+const canonicalUrl = "https://appguardhq.com/services/" + Astro.params.slug + "/";
+const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [ { "@type": "ListItem", position: 1, name: "Home", item: "https://appguardhq.com/" }, { "@type": "ListItem", position: 2, name: "Services", item: "https://appguardhq.com/services/" }, { "@type": "ListItem", position: 3, name: title, item: canonicalUrl } ] };
 ---
-<BaseLayout title={title+" | AppGuardHQ"} description={service.description} canonical={"https://appguardhq.com/services/"+Astro.params.slug+"/"}>
+<BaseLayout title={title+" | AppGuardHQ"} description={service.description} canonical={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <a class="skip-link" href="#main-content">Skip to content</a><Header />
   <main id="main-content">
     <section class="page-hero wrap"><div class="eyebrow">APPGUARDHQ / SERVICES</div><h1>{title.replace(" security audit","").replace(" security review","")} <em>security review.</em></h1><p class="lead">{service.description}</p><div class="hero-actions"><a class="button button-primary" href="/contact/">Discuss your application ↗</a><a class="button button-secondary" href="/methodology/">Review methodology</a></div></section>
