@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+const areas = [
+  ["Identity and authorization","Login and session flows, role boundaries, server-side permission checks and account separation."],
+  ["Data and storage","Database access policies, object storage permissions, sensitive data exposure and relevant retention behavior."],
+  ["Application and API boundaries","Input validation, endpoint access, error handling and integration boundaries within scope."],
+  ["Secrets and configuration","Client-side exposure, repository hygiene where access is provided, environment configuration and deployment settings."],
+  ["Critical product flows","Payments, webhooks, account changes and other business-critical workflows selected during scoping."],
+  ["Operational readiness","Logging and error visibility, dependency and maintainability concerns, and agreed release-readiness checks."]
+];
+---
+<BaseLayout title="Review Methodology | AppGuardHQ" description="Understand AppGuardHQ's scoped process for application security and production-readiness reviews." canonical="https://appguardhq.com/methodology/">
+  <a class="skip-link" href="#main-content">Skip to content</a><Header />
+  <main id="main-content">
+    <section class="page-hero wrap"><div class="eyebrow">OUR METHODOLOGY</div><h1>A review process built on <em>scope, evidence and clarity.</em></h1><p class="lead">The exact checks depend on the application architecture, technologies, access and engagement scope. These are common review areas, not a promise that every item is included in every engagement.</p></section>
+    <section class="content-section"><div class="wrap content-narrow">
+      <h2>1. Scope before access</h2><p>Before review work begins, AppGuardHQ documents the target application, authorized environments, systems in scope, excluded activities, access requirements, deliverables and timing. No testing outside the agreed boundaries is performed.</p>
+      <h2>2. Review the agreed areas</h2><div class="risk-grid">{areas.map((area,index)=><article class="risk-card"><div class="risk-icon">0{index+1}</div><h3>{area[0]}</h3><p>{area[1]}</p></article>)}</div>
+      <h2>3. Document findings</h2><p>Where a finding is identified, the report aims to explain the affected area, supporting evidence, potential impact, severity rationale, recommended next step and relevant limitations. Unverified concerns are labelled as such rather than presented as confirmed vulnerabilities.</p>
+      <h2>4. Walk through priorities</h2><p>The engagement concludes with a report walkthrough and an opportunity to clarify findings. Remediation or retesting is not automatic; it requires a separate scope and approval.</p>
+      <h2>Important limitations</h2><p>A scoped application review is a point-in-time assessment. It is not a guarantee of security, formal penetration test, compliance attestation or certification unless a separate engagement explicitly defines those services and qualifications.</p>
+      <div class="service-cta"><h3>Need a review for your stack?</h3><p>Share the platform, architecture and key user flows so the scope can be assessed before work starts.</p><a class="button button-primary" href="/contact/">Discuss scope ↗</a></div>
+    </div></section>
+  </main><Footer />
+</BaseLayout>

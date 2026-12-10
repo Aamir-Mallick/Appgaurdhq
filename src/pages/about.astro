@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+---
+<BaseLayout title="About AppGuardHQ | Independent Application Reviews" description="Learn about AppGuardHQ's approach to independent application security reviews and production readiness." canonical="https://appguardhq.com/about/">
+  <a class="skip-link" href="#main-content">Skip to content</a><Header />
+  <main id="main-content">
+    <section class="page-hero wrap"><div class="eyebrow">ABOUT APPGUARDHQ</div><h1>Independent perspective for <em>software teams moving fast.</em></h1><p class="lead">AppGuardHQ helps teams understand application-level security and production-readiness risks before those risks become customer problems.</p></section>
+    <section class="content-section"><div class="wrap content-narrow">
+      <h2>Why AppGuardHQ exists</h2>
+      <p>Modern development tools make it easier to build and ship software. But a working interface is only one part of a dependable application. Authentication, authorization, data access, integrations and deployment configuration all need to be considered before real users rely on a product.</p>
+      <p>AppGuardHQ exists to provide an independent, practical review of those areas within a clearly agreed scope. The goal is not to create fear or sell an unnecessary rebuild. It is to make risks understandable and help teams decide what to address first.</p>
+      <h2>A company-led service, grounded in engineering</h2>
+      <p>AppGuardHQ is being built around a repeatable review process, clear documentation and transparent engagement boundaries. Each assessment is scoped to the application, technologies and access available. The company does not claim to provide a certification or guarantee that an application is vulnerability-free.</p>
+      <h2>Operating principles</h2>
+      <ul><li><strong>Clarity:</strong> Explain findings in language product teams can act on.</li><li><strong>Evidence:</strong> Distinguish verified observations from assumptions and recommendations.</li><li><strong>Permission:</strong> Agree access and test boundaries before work begins.</li><li><strong>Independence:</strong> Document findings regardless of whether remediation is commissioned.</li><li><strong>Practicality:</strong> Prioritize issues by impact and context, not by volume.</li></ul>
+      <div class="service-cta"><h3>Discuss a review</h3><p>Share your application and the questions you need answered. The first step is to determine whether the scope is a good fit.</p><a class="button button-primary" href="/contact/">Contact AppGuardHQ ↗</a></div>
+    </div></section>
+  </main><Footer />
+</BaseLayout>

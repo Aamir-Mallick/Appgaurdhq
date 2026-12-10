@@ -1,43 +1,70 @@
-# Astro Starter Kit: Minimal
+# AppGuardHQ
 
-```sh
-npm create astro@latest -- --template minimal
-```
+AppGuardHQ is an application security and production-readiness review brand for modern software teams.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Website:** https://appguardhq.com/
 
-## 🚀 Project Structure
+## What this site communicates
 
-Inside of your Astro project, you'll see the following folders and files:
+- Independent application security reviews.
+- Reviews for applications built with AI-assisted development tools.
+- Relevant authentication, authorization, database, API, secret-handling and release-readiness checks.
+- A scoped, evidence-led process with clear limitations and deliverables.
+
+Service coverage is confirmed per engagement. The website does not claim security certification or guarantee that an application is vulnerability-free.
+
+## Tech stack
+
+- [Astro](https://astro.build/)
+- TypeScript in Astro components where useful
+- Plain CSS
+- Astro sitemap integration
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/
+│   ├── Header.astro
+│   └── Footer.astro
+├── layouts/
+│   └── BaseLayout.astro
+├── pages/
+│   ├── index.astro
+│   ├── about.astro
+│   ├── contact.astro
+│   ├── methodology.astro
+│   └── services/
+│       ├── index.astro
+│       └── [slug].astro
+└── styles/
+    └── global.css
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Local development
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Use the Node.js version specified in `package.json`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm install
+npm run dev
+```
 
-## 🧞 Commands
+## Production build
 
-All commands are run from the root of the project, from a terminal:
+```bash
+npm run build
+npm run preview
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Before publishing changes
 
-## 👀 Want to learn more?
+1. Run the production build.
+2. Test navigation and contact links on mobile and desktop.
+3. Verify canonical URLs, sitemap output and page metadata.
+4. Replace or add the branded social preview image at `/og-image.png`.
+5. Confirm all service descriptions match the work AppGuardHQ is prepared and qualified to deliver.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Contact
+
+contact@appguardhq.com
