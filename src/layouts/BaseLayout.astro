@@ -5,6 +5,7 @@ const {
   canonical = "https://appguardhq.com/",
   ogImage = "https://appguardhq.com/og-image.svg",
   ogImageAlt = "AppGuardHQ — AI app engineering for production-ready products",
+  robots = "index, follow, max-image-preview:large",
 } = Astro.props;
 
 const organization = {
@@ -22,7 +23,7 @@ const organization = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101713" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={robots} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="AppGuardHQ" />

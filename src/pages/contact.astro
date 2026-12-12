@@ -3,19 +3,110 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-const subject = encodeURIComponent("AppGuardHQ assessment enquiry");
-const body = encodeURIComponent("Hello AppGuardHQ,\n\nI'd like to discuss an application review.\n\nApplication URL:\nPlatform / stack:\nWhat I would like reviewed:\nTarget launch date:\nAdditional context:\n\nThank you.");
 ---
-<BaseLayout title="Contact AppGuardHQ | Request an Assessment" description="Contact AppGuardHQ to discuss an application security review or production-readiness assessment." canonical="https://appguardhq.com/contact/">
-  <a class="skip-link" href="#main-content">Skip to content</a><Header />
+<BaseLayout
+  title="Get Engineering Help for Your AI-Built App | AppGuardHQ"
+  description="Tell AppGuardHQ what you are building and where you need help. Get practical support with debugging, code improvements, application security and production readiness."
+  canonical="https://appguardhq.com/contact/"
+>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <Header />
   <main id="main-content">
-    <section class="page-hero wrap"><div class="eyebrow">CONTACT APPGUARDHQ</div><h1>Let's understand what you're <em>building.</em></h1><p class="lead">Share a little about your application and the review you need. The next step is to confirm whether the work is a fit and define a safe, specific scope.</p></section>
-    <section class="content-section"><div class="wrap content-narrow">
-      <h2>What to include in your enquiry</h2>
-      <ul><li>Application URL or a short product description.</li><li>Development platform and technology stack.</li><li>Whether the app is in development, staging or production.</li><li>The areas you want reviewed, such as authentication, database access, APIs or payments.</li><li>Your target launch date and any constraints.</li></ul>
-      <h2>Start the conversation</h2>
-      <p>Use the email link below. It opens a pre-filled enquiry template in your email application. Please do not send passwords, production credentials, customer data or private keys by email.</p>
-      <div class="service-cta"><h3>Request an application assessment</h3><p>For security, access requirements and any file sharing will be agreed separately after the initial discussion.</p><a class="button button-primary" href={"mailto:contact@appguardhq.com?subject="+subject+"&body="+body}>Email AppGuardHQ ↗</a><p><a href="mailto:contact@appguardhq.com">contact@appguardhq.com</a></p></div>
-    </div></section>
-  </main><Footer />
+    <section class="page-hero wrap">
+      <div class="eyebrow">START A PROJECT</div>
+      <h1>Tell us what you're <em>building.</em></h1>
+      <p class="lead">Share the problem, the app and the outcome you need. We'll review your enquiry and reply by email to discuss fit, scope, timeline and pricing before any work begins.</p>
+    </section>
+
+    <section class="content-section">
+      <div class="wrap contact-layout">
+        <div class="contact-intro">
+          <div class="eyebrow">HOW IT STARTS</div>
+          <h2>A clear first step. <em>No commitment.</em></h2>
+          <p>Whether you need a bug fixed, an existing app improved, a security review or help preparing for launch, tell us a little about it.</p>
+          <ol class="contact-steps">
+            <li><span>01</span><div><strong>Share the context</strong><p>Tell us about the product, stack and issue or goal.</p></div></li>
+            <li><span>02</span><div><strong>We review your enquiry</strong><p>We'll reply to clarify the problem and confirm whether we're a fit.</p></div></li>
+            <li><span>03</span><div><strong>Agree the scope</strong><p>Deliverables, access, timeline and pricing are agreed before work starts.</p></div></li>
+          </ol>
+          <div class="contact-direct">
+            <span>Prefer email?</span>
+            <a href="mailto:contact@appguardhq.com">contact@appguardhq.com ↗</a>
+          </div>
+        </div>
+
+        <div class="service-cta contact-form-card">
+          <h2>Tell us about your application</h2>
+          <p class="form-intro">Fields marked * are required. Please don't include passwords, API keys, private keys, production credentials or real customer data.</p>
+          <form
+            class="enquiry-form"
+            name="appguardhq-enquiry"
+            method="POST"
+            action="/contact/success/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="appguardhq-enquiry" />
+            <p class="form-honeypot" aria-hidden="true">
+              <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+
+            <div class="form-row">
+              <label for="enquiry-name">Your name *</label>
+              <input id="enquiry-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required />
+            </div>
+            <div class="form-row">
+              <label for="enquiry-email">Work email *</label>
+              <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-row">
+              <label for="enquiry-company">Company or project name</label>
+              <input id="enquiry-company" name="company" type="text" autocomplete="organization" placeholder="Your company or product" />
+            </div>
+            <div class="form-row">
+              <label for="enquiry-url">Application URL</label>
+              <input id="enquiry-url" name="application-url" type="url" placeholder="https://yourapp.com" />
+            </div>
+            <div class="form-row">
+              <label for="enquiry-help">What do you need help with? *</label>
+              <select id="enquiry-help" name="help-type" required>
+                <option value="" selected disabled>Select the closest match</option>
+                <option>Debugging and fixing issues</option>
+                <option>Code quality or performance improvement</option>
+                <option>Application security review</option>
+                <option>Production readiness or launch support</option>
+                <option>Ongoing engineering support</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="enquiry-stack">Tools and technology stack</label>
+              <input id="enquiry-stack" name="technology-stack" type="text" placeholder="e.g. Lovable, React, Supabase, Node.js" />
+            </div>
+            <div class="form-row">
+              <label for="enquiry-details">What are you building, and what do you need? *</label>
+              <textarea id="enquiry-details" name="project-details" rows="5" placeholder="Describe the app, the issue you're facing or the outcome you're aiming for..." required></textarea>
+            </div>
+            <div class="form-row">
+              <label for="enquiry-timeline">Target timeline</label>
+              <select id="enquiry-timeline" name="target-timeline">
+                <option value="">Select if known</option>
+                <option>As soon as possible</option>
+                <option>Within 1–2 weeks</option>
+                <option>Within a month</option>
+                <option>Just exploring options</option>
+              </select>
+            </div>
+            <label class="form-consent">
+              <input type="checkbox" name="privacy-consent" value="accepted" required />
+              <span>I agree that AppGuardHQ may use these details to respond to my enquiry. See the <a href="/privacy/">Privacy Policy</a>. *</span>
+            </label>
+            <button class="button button-primary form-submit" type="submit">Send project enquiry <span aria-hidden="true">↗</span></button>
+            <p class="form-footnote">Your enquiry is used to respond to your request. We'll agree on any project access or file sharing separately.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
 </BaseLayout>
