@@ -109,4 +109,67 @@ import "../styles/global.css";
     </section>
   </main>
   <Footer />
+
+  <script>
+    const enquiryForm = document.querySelector<HTMLFormElement>(".enquiry-form");
+
+    enquiryForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const submitButton = enquiryForm.querySelector<HTMLButtonElement>(".form-submit");
+      const originalButtonText = submitButton?.textContent ?? "Send project enquiry";
+      enquiryForm.querySelector<HTMLElement>(".form-submit-error")?.remove();
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+      }
+
+      const formData = new FormData(enquiryForm);
+      const encodedData = new URLSearchParams();
+
+      for (const [key, value] of formData.entries()) {
+        if (typeof value === "string") encodedData.append(key, value);
+      }
+
+      try {
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encodedData.toString(),
+        });
+
+        if (!response.ok) throw new Error("Form submission failed");
+
+        const successMessage = document.createElement("div");
+        successMessage.className = "form-success-message";
+        successMessage.setAttribute("role", "status");
+        successMessage.setAttribute("aria-live", "polite");
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Thanks for getting in touch.";
+
+        const message = document.createElement("p");
+        message.textContent = "Your project enquiry has been submitted. We'll review the details and reply to the email address you provided.";
+
+        const note = document.createElement("p");
+        note.textContent = "If you don't hear back, you can also email contact@appguardhq.com.";
+
+        successMessage.append(heading, message, note);
+        enquiryForm.replaceWith(successMessage);
+      } catch {
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "form-submit-error";
+        errorMessage.setAttribute("role", "alert");
+        errorMessage.textContent = "We couldn't submit your enquiry. Please try again, or email contact@appguardhq.com.";
+        enquiryForm.prepend(errorMessage);
+
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      }
+    });
+  </script>
+
 </BaseLayout>
