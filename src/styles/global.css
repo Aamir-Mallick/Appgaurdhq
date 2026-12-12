@@ -173,3 +173,20 @@ h3{letter-spacing:-.025em}
 .project-more>p{margin:12px 0 2px;color:#9eae9e;font-size:11px;line-height:1.75}
 .project-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:3px}
 @media(prefers-reduced-motion:reduce){.project-grid-compact .project-card,.project-arrow,.project-more summary span{transition:none}}
+
+
+/* Footer layout and social link */
+.footer-main{display:grid;grid-template-columns:minmax(190px,1.15fr) minmax(230px,1fr) minmax(150px,.75fr) auto;align-items:start;gap:34px;padding-bottom:34px}
+.footer-brand,.footer-social,.footer-contact{min-width:0}
+.footer-links{display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px 20px;line-height:1.6}
+.footer-social{display:grid;justify-items:start;gap:12px}
+.footer-social-label{color:#78877a;font:9px "DM Mono",monospace;letter-spacing:1.1px}
+.footer-social-link{display:inline-flex;align-items:center;gap:9px;color:#dce8d8;font-size:12px;font-weight:600;transition:color .2s ease,transform .2s ease}
+.footer-social-link:hover{color:var(--accent);transform:translateY(-2px)}
+.linkedin-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:3px;background:#0a66c2;color:white;font:700 13px Arial,sans-serif;letter-spacing:-1px}
+.social-arrow{color:var(--accent);font-size:15px}
+.footer-contact{justify-self:end}
+.footer-email{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.footer-email span{color:var(--accent)}
+@media(max-width:900px){.footer-main{grid-template-columns:1fr 1fr;gap:28px}.footer-contact{justify-self:start}}
+@media(max-width:560px){.footer-main{grid-template-columns:1fr;gap:24px}.footer-links{gap:12px 18px}.footer-social{gap:10px}.footer-contact{justify-self:start}.footer-email{white-space:normal}}
