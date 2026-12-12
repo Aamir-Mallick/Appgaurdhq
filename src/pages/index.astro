@@ -28,27 +28,19 @@ const faqs = [
   { q: "Do you guarantee that an application will be secure or bug-free?", a: "No. Software work and reviews have defined scopes and limitations. We explain what was covered and what remains outside the agreed work; no review can guarantee that an application is free of every issue." },
   { q: "How do we get started?", a: "Tell us what you have built, the tools and technologies involved, what is not working or what you want to improve, and your target timeline. We will discuss fit and define a sensible scope." },
 ];
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "AppGuardHQ",
-  url: "https://appguardhq.com/",
-  description: "AI app engineering support for debugging, code improvement, application security and production readiness."
-};
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "AI App Engineering",
   serviceType: "AI application engineering, debugging, improvement and security",
-  provider: { "@type": "Organization", name: "AppGuardHQ", url: "https://appguardhq.com/" },
+  provider: { "@id": "https://appguardhq.com/#organization" },
   description: "Engineering support for applications built with AI-assisted development tools."
 };
 ---
 <BaseLayout
   title="AI App Engineering, Debugging & Security | AppGuardHQ"
-  description="Built an app with Lovable, Replit, Bolt, Cursor or other AI tools? AppGuardHQ helps debug issues, improve code, strengthen security and prepare applications for production."
+  description="Fix bugs, improve code and secure AI-built apps. AppGuardHQ helps founders make Lovable, Replit, Bolt and Cursor applications production-ready."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <Header />
