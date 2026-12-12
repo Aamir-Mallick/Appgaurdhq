@@ -1,7 +1,7 @@
 ---
 const links = [
   { href: "/services/", label: "Services" },
-  { href: "/methodology/", label: "Methodology" },
+  { href: "/methodology/", label: "How we work" },
   { href: "/about/", label: "About" },
 ];
 ---
@@ -13,15 +13,15 @@ const links = [
     </a>
     <div class="nav-links">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
-      <a href="/#sample">Sample report</a>
+      <a href="/#selected-work">Selected work</a>
     </div>
-    <a class="nav-cta" href="/contact/">Request an assessment <span aria-hidden="true">↗</span></a>
+    <a class="nav-cta" href="/contact/">Discuss your application <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </nav>
   <div class="mobile-menu" hidden>
     {links.map((link) => <a href={link.href}>{link.label}</a>)}
-    <a href="/#sample">Sample report</a>
-    <a href="/contact/">Request an assessment ↗</a>
+    <a href="/#selected-work">Selected work</a>
+    <a href="/contact/">Discuss your application ↗</a>
   </div>
 </header>
 <script>
