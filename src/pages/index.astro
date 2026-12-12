@@ -4,141 +4,151 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
-const risks = [
-  { n: "01", icon: "01", title: "Access control gaps", text: "A hidden button is not authorization. Review whether sensitive actions are protected where they are actually executed." },
-  { n: "02", icon: "02", title: "Exposed data and secrets", text: "Check database policies, public storage, client-side bundles and configuration for unintended access or credential exposure." },
-  { n: "03", icon: "03", title: "Fragile payment flows", text: "Review webhook handling, retries, duplicate events and important transaction paths within the agreed scope." },
-  { n: "04", icon: "04", title: "Weak input boundaries", text: "Look for missing validation, unsafe assumptions and errors that disclose implementation details." },
-  { n: "05", icon: "05", title: "Deployment misconfiguration", text: "Review relevant environment settings, exposed endpoints and release configuration made available for assessment." },
-  { n: "06", icon: "06", title: "Hard-to-maintain code", text: "Identify reliability and maintainability issues that make safe changes difficult as the product grows." },
+const services = [
+  { n: "01", title: "Debugging & fixes", text: "Resolve broken features, application errors, API failures, authentication issues and integration problems.", link: "/contact/", label: "Discuss a problem" },
+  { n: "02", title: "Code & performance improvement", text: "Improve code structure, maintainability, frontend architecture and application performance.", link: "/contact/", label: "Improve an application" },
+  { n: "03", title: "Application security", text: "Review authentication, authorization, database access, APIs, exposed secrets and other security risks.", link: "/services/ai-built-app-audit/", label: "Explore security reviews" },
+  { n: "04", title: "Production readiness", text: "Prepare applications for real users through reliability improvements, deployment reviews and critical-flow testing.", link: "/contact/", label: "Plan a launch" },
+];
+const audiences = [
+  { n: "01", title: "Solo founders & indie hackers", text: "Get help when your AI-built product stops working, needs improvement, or is approaching launch." },
+  { n: "02", title: "Early-stage startups", text: "Strengthen application quality and engineering foundations without immediately building a full internal engineering team." },
+  { n: "03", title: "AI development agencies", text: "Add engineering capacity for debugging, code improvements, integrations and technical reviews." },
 ];
 const steps = [
-  { n: "01", title: "Define the review scope", text: "Share your application, stack and launch goals. AppGuardHQ confirms the access required, review boundaries, deliverables and fixed scope before work begins." },
-  { n: "02", title: "Review the application", text: "The agreed review examines relevant code, configuration and application flows. Findings are documented with evidence and business context." },
-  { n: "03", title: "Receive a prioritized report", text: "Get a plain-language report with severity, impact, recommended remediation and a walkthrough. Any implementation work is separately scoped." },
-];
-const findings = [
-  { level: "CRITICAL", title: "Records may be accessible across user accounts", text: "A data-access policy appears broader than the intended user boundary. A verified issue could expose another customer's records.", fix: "Review row-level policies and verify access using separate test accounts." },
-  { level: "HIGH", title: "Privileged action relies on a client-side role check", text: "The interface hides an administrative control, but the server-side authorization path must also enforce the role.", fix: "Enforce permissions at the server or API boundary for every privileged action." },
-  { level: "MEDIUM", title: "Webhook retry handling needs verification", text: "Repeated provider events may be processed more than once if the application does not track event identifiers.", fix: "Use idempotent event processing and test duplicate delivery behavior." },
+  { n: "01", title: "Understand the application", text: "We learn about your product, technology stack, current issues and desired outcome." },
+  { n: "02", title: "Define the scope", text: "We identify the work required, agree on deliverables, and establish timelines and pricing before implementation begins." },
+  { n: "03", title: "Engineer and verify", text: "We carry out the agreed work, test the relevant changes and explain what was improved." },
+  { n: "04", title: "Hand over clearly", text: "You receive the completed work, an explanation of changes and any relevant next-step recommendations." },
 ];
 const faqs = [
-  { q: "Do you guarantee that an application is secure?", a: "No. A review covers an agreed scope at a point in time. It cannot guarantee that an application is free of vulnerabilities or account for every future change. Limitations are documented in the report." },
-  { q: "Which platforms can be reviewed?", a: "Applications built with Lovable, Bolt, Replit, Cursor and similar tools can be considered. The actual review scope depends on the application's architecture, stack and access provided." },
-  { q: "Will changes be made to the live application?", a: "The diagnostic review is intended to be read-only. Any remediation work requires separate written approval and an agreed scope." },
-  { q: "What does the starting price include?", a: "The launch-readiness diagnostic starts at $500 for a suitable, bounded application. Final scope and price are confirmed after understanding the app's size, architecture and requested coverage." },
-  { q: "Is this a penetration test or certification?", a: "The service is an independent application review with a defined scope. It is not a formal certification, compliance attestation or substitute for a specialist penetration test where one is required." },
+  { q: "What kinds of AI-built applications do you work with?", a: "We consider applications built with Lovable, Bolt, Replit, Cursor, Windsurf, v0 and other AI-assisted development tools. The best approach depends on the application's stack, architecture and requirements." },
+  { q: "Can you fix an application as well as review it?", a: "Yes. AppGuardHQ can help diagnose issues and implement agreed fixes or improvements. The diagnostic scope and implementation work are defined separately so deliverables, access and pricing are clear." },
+  { q: "Who do you work with?", a: "We work with solo founders, indie hackers, early-stage startups and AI development agencies that need practical engineering support." },
+  { q: "Do you guarantee that an application will be secure or bug-free?", a: "No. Software work and reviews have defined scopes and limitations. We explain what was covered and what remains outside the agreed work; no review can guarantee that an application is free of every issue." },
+  { q: "How do we get started?", a: "Tell us what you have built, the tools and technologies involved, what is not working or what you want to improve, and your target timeline. We will discuss fit and define a sensible scope." },
 ];
-const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) };
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "AppGuardHQ",
+  url: "https://appguardhq.com/",
+  description: "AI app engineering support for debugging, code improvement, application security and production readiness."
+};
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "AI App Engineering",
+  serviceType: "AI application engineering, debugging, improvement and security",
+  provider: { "@type": "Organization", name: "AppGuardHQ", url: "https://appguardhq.com/" },
+  description: "Engineering support for applications built with AI-assisted development tools."
+};
 ---
-<BaseLayout title="AI App Security Audit for Lovable, Replit & Bolt | AppGuardHQ" description="Independent AI app security audits for Lovable, Replit, Bolt and Cursor apps. Review authentication, data access, APIs and payment flows before launch.">
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<BaseLayout
+  title="AI App Engineering, Debugging & Security | AppGuardHQ"
+  description="Built an app with Lovable, Replit, Bolt, Cursor or other AI tools? AppGuardHQ helps debug issues, improve code, strengthen security and prepare applications for production."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <Header />
   <main id="main-content">
     <section class="hero wrap">
       <div>
-        <div class="eyebrow">Application security · Production readiness</div>
-        <h1>AI app security audits before your <em>product goes live.</em></h1>
-        <p class="lead">AppGuardHQ provides independent security reviews for applications built with Lovable, Replit, Bolt, Cursor and similar AI-assisted tools. We examine the application behind the generated interface—including authentication, access controls, data exposure, APIs and integrations—so founders can make more informed decisions before launch.</p>
+        <div class="eyebrow">AI APP ENGINEERING</div>
+        <h1>Built your app with AI? Let's make it <em>production-ready.</em></h1>
+        <p class="lead">AppGuardHQ helps founders and teams turn AI-built applications into reliable, maintainable products. We debug issues, improve code, strengthen security and help applications get ready for real users.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="/contact/">Request an assessment <span>↗</span></a>
-          <a class="button button-secondary" href="#sample">Explore a sample report <span>↓</span></a>
+          <a class="button button-primary" href="/contact/">Discuss your application <span>↗</span></a>
+          <a class="button button-secondary" href="#services">Explore our services <span>↓</span></a>
         </div>
-        <div class="hero-note"><span aria-hidden="true">✓</span><span><strong>Clear scope. Evidence-led findings.</strong><br/>Recommendations you can prioritize, without pressure to purchase remediation.</span></div>
+        <div class="hero-note"><span aria-hidden="true">✓</span><span><strong>Practical engineering for AI-built products.</strong><br/>From the first working prototype to a product ready for real users.</span></div>
       </div>
-      <div class="hero-panel" aria-label="Illustration of application review coverage">
-        <div class="panel-top"><span>APPGUARDHQ / REVIEW FRAMEWORK</span><span class="panel-state">REVIEW AREAS</span></div>
-        <div class="panel-title"><small>APPLICATION ASSURANCE</small>Understand the risks<br/>before release.</div>
+      <div class="hero-panel" aria-label="AppGuardHQ engineering service areas">
+        <div class="panel-top"><span>APPGUARDHQ / ENGINEERING</span><span class="panel-state">PRODUCT SUPPORT</span></div>
+        <div class="panel-title"><small>FROM AI-GENERATED TO PRODUCTION-READY</small>Build faster.<br/>Ship with confidence.</div>
         <div class="panel-grid">
-          <div class="panel-item"><span>01 / IDENTITY</span><strong>Authentication & access</strong></div>
-          <div class="panel-item"><span>02 / DATA</span><strong>Database & secrets</strong></div>
-          <div class="panel-item"><span>03 / SERVICES</span><strong>API & integrations</strong></div>
-          <div class="panel-item"><span>04 / RELEASE</span><strong>Production readiness</strong></div>
+          <div class="panel-item"><span>01 / DEBUG</span><strong>Fix what is broken</strong></div>
+          <div class="panel-item"><span>02 / IMPROVE</span><strong>Strengthen the code</strong></div>
+          <div class="panel-item"><span>03 / SECURE</span><strong>Reduce application risk</strong></div>
+          <div class="panel-item"><span>04 / LAUNCH</span><strong>Prepare for real users</strong></div>
         </div>
-        <div class="panel-bottom"><span>DEFINED SCOPE · DOCUMENTED FINDINGS</span><span>↗</span></div>
+        <div class="panel-bottom"><span>UNDERSTAND · ENGINEER · VERIFY</span><span>↗</span></div>
       </div>
-      <div class="hero-proof"><span>LOVABLE · REPLIT · BOLT · CURSOR</span><span>SUPABASE · FIREBASE · NODE.JS</span><span>SECURITY · RELIABILITY · READINESS</span></div>
+      <div class="hero-proof"><span>LOVABLE · REPLIT · BOLT · CURSOR</span><span>WINDSURF · v0 · OTHER AI TOOLS</span><span>DEBUGGING · IMPROVEMENT · SECURITY</span></div>
     </section>
 
     <section class="section section-alt" id="services">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">01 / SERVICES</div><h2>AI app security reviews for the <em>way software is built today.</em></h2></div><p>Building with AI tools can accelerate delivery. An independent AI application security review helps founders understand important risks in the resulting product before real customers rely on it.</p></div>
+        <div class="section-head"><div><div class="eyebrow">01 / SERVICES</div><h2>From AI-generated code to <em>dependable software.</em></h2></div><p>AI tools can help you build faster. When an application becomes difficult to debug, unreliable, slow or hard to maintain, it needs experienced engineering.</p></div>
         <div class="card-grid">
-          <article class="card"><span class="card-index">01 / APPLICATION</span><h3>AI-built application audits</h3><p>Review applications built with Lovable, Bolt, Replit, Cursor and similar development tools.</p><p><a class="text-link" href="/services/ai-built-app-audit/">Explore service ↗</a></p></article>
-          <article class="card"><span class="card-index">02 / PLATFORM</span><h3>Backend and database reviews</h3><p>Assess relevant API boundaries, database access policies, storage permissions and secret handling.</p><p><a class="text-link" href="/services/supabase-security-review/">Explore service ↗</a></p></article>
-          <article class="card"><span class="card-index">03 / RELEASE</span><h3>Production-readiness reviews</h3><p>Review agreed critical user journeys, deployment configuration, error handling and maintainability risks.</p><p><a class="text-link" href="/methodology/">Explore methodology ↗</a></p></article>
+          {services.map((service) => <article class="card"><span class="card-index">{service.n} / ENGINEERING</span><h3>{service.title}</h3><p>{service.text}</p><p><a class="text-link" href={service.link}>{service.label} ↗</a></p></article>)}
         </div>
       </div>
     </section>
 
-    <section class="section" id="risks">
+    <section class="section" id="who-we-help">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">02 / REVIEW AREAS</div><h2>Understand application risks <em>before launch.</em></h2></div><p>Every engagement is scoped to the architecture and access available. These are common areas that may be included in a review.</p></div>
-        <div class="risk-grid">{risks.map((risk)=><article class="risk-card"><div class="risk-icon">{risk.icon}</div><h3>{risk.title}</h3><p>{risk.text}</p></article>)}</div>
+        <div class="section-head"><div><div class="eyebrow">02 / WHO WE HELP</div><h2>Engineering support at <em>every stage of building.</em></h2></div><p>Whether you are building your first product or delivering AI-built applications for clients, get engineering help matched to the problem in front of you.</p></div>
+        <div class="risk-grid">
+          {audiences.map((audience) => <article class="risk-card"><div class="risk-icon">{audience.n}</div><h3>{audience.title}</h3><p>{audience.text}</p></article>)}
+        </div>
       </div>
     </section>
 
     <section class="section section-alt" id="process">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">03 / METHODOLOGY</div><h2>A clear security review process. <em>No guesswork.</em></h2></div><p>Scope and expectations are agreed before access is provided or review work begins.</p></div>
-        <div class="steps">{steps.map((step)=><article class="step"><span class="step-number">{step.n}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div>
-      </div>
-    </section>
-
-    <section class="section" id="sample">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">04 / SAMPLE DELIVERABLE</div><h2>Findings that explain <em>what to do next.</em></h2></div><p>The following examples illustrate how a report may communicate a finding. They are not results from a real client scan or assessment.</p></div>
-        <div class="report">
-          <div class="report-head"><div><span class="sample-label">APPGUARDHQ / SAMPLE EXCERPT</span><h3>Application review report</h3><p>Illustrative application · Example findings only</p></div><span class="sample-badge">ILLUSTRATIVE SAMPLE</span></div>
-          {findings.map((finding,index)=><article class="finding"><span class="finding-number">0{index+1}</span><div><span class="finding-level">{finding.level}</span><h3>{finding.title}</h3><p>{finding.text}</p><div class="finding-fix"><strong>RECOMMENDED NEXT STEP</strong><p>{finding.fix}</p></div></div><span class="finding-effort">Example finding<br/>Not client evidence</span></article>)}
-          <div class="report-foot">A complete report is tailored to the agreed scope and includes evidence, impact, limitations and remediation guidance.</div>
+        <div class="section-head"><div><div class="eyebrow">03 / HOW WE WORK</div><h2>Understand. Engineer. <em>Improve.</em></h2></div><p>Every engagement starts with the application and the outcome you need. Scope, access, deliverables and pricing are agreed before work begins.</p></div>
+        <div class="steps">
+          {steps.map((step) => <article class="step"><span class="step-number">{step.n}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="pricing">
+    <section class="section" id="why-appguardhq">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">05 / ENGAGEMENT</div><h2>Start with a <em>clear assessment.</em></h2></div><p>Begin with a bounded diagnostic. Any additional review or implementation work is separately scoped and approved.</p></div>
-        <div class="pricing-card">
-          <div><span class="sample-label">STARTING ENGAGEMENT</span><h3>Launch-readiness diagnostic</h3><p class="lead">For a suitable single web application with a defined set of critical flows.</p><div class="price"><span>From</span><strong>$500</strong><small>fixed-scope starting price</small></div><a class="button button-primary" href="/contact/">Discuss your application ↗</a></div>
-          <div class="included"><span class="sample-label">POTENTIAL DELIVERABLES</span><ul><li>Written scope and review boundaries</li><li>Prioritized findings with evidence and business context</li><li>Practical remediation recommendations</li><li>Plain-language report and walkthrough</li><li>Optional, separately scoped remediation proposal</li></ul></div>
+        <div class="section-head"><div><div class="eyebrow">04 / WHY APPGUARDHQ</div><h2>Move beyond code that <em>merely works.</em></h2></div><p>A working prototype is a great start. Dependable software also needs clear engineering decisions, thoughtful implementation and testing.</p></div>
+        <div class="trust-strip">
+          <div class="trust-item"><strong>Practical engineering</strong><span>Hands-on support, not just automated scan results or generic advice.</span></div>
+          <div class="trust-item"><strong>Clear scope</strong><span>Defined deliverables, communication and expectations before work begins.</span></div>
+          <div class="trust-item"><strong>Whole-application thinking</strong><span>Frontend, backend, APIs, databases, integrations and security considered together.</span></div>
         </div>
-        <div class="trust-strip"><div class="trust-item"><strong>Independent review</strong><span>Findings are documented whether or not further work is commissioned.</span></div><div class="trust-item"><strong>Defined boundaries</strong><span>Access, systems and test activities are agreed before the review.</span></div><div class="trust-item"><strong>Honest limitations</strong><span>A point-in-time review is not a guarantee or security certification.</span></div></div>
       </div>
     </section>
 
     <section class="section section-alt work-section" id="selected-work">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">06 / SELECTED WORK</div><h2>Some of our <em>successful work.</em></h2></div><p>A look at products we've helped bring to life.</p></div>
+        <div class="section-head"><div><div class="eyebrow">05 / SELECTED WORK</div><h2>Engineering experience across <em>different products.</em></h2></div><p>A selection of product work across different industries and application needs.</p></div>
         <div class="project-grid project-grid-compact">
           <article class="project-card">
             <div class="project-card-top"><span class="card-index">01 / SUPPLY CHAIN</span><span class="project-arrow" aria-hidden="true">↗</span></div>
             <h3>Tetrixx</h3><p>Supply chain visibility with analytics, automated insights and configurable enterprise dashboards.</p>
             <div class="project-tags"><span>Next.js</span><span>React Query</span><span>Tailwind</span><span>Node</span></div>
-            <details class="project-more"><summary>Project details <span aria-hidden="true">＋</span></summary><p>Focus areas: design system architecture and dashboard delivery.</p></details>
+            <details class="project-more"><summary>Project details <span aria-hidden="true">＋</span></summary><p>Product experience across data-rich dashboards and enterprise workflows.</p></details>
           </article>
           <article class="project-card">
             <div class="project-card-top"><span class="card-index">02 / E-LEARNING</span><span class="project-arrow" aria-hidden="true">↗</span></div>
             <h3>Starweaver</h3><p>Interactive learning platform featuring live classrooms, collaborative tools and adaptive learning experiences.</p>
             <div class="project-tags"><span>Next.js</span><span>Framer Motion</span><span>GraphQL</span><span>AWS</span></div>
-            <details class="project-more"><summary>Project details <span aria-hidden="true">＋</span></summary><p>Focus areas: live experience design, accessibility and performance uplift.</p></details>
+            <details class="project-more"><summary>Project details <span aria-hidden="true">＋</span></summary><p>Product experience across interactive learning and live collaboration.</p></details>
           </article>
           <article class="project-card">
             <div class="project-card-top"><span class="card-index">03 / HOSPITALITY</span><span class="project-arrow" aria-hidden="true">↗</span></div>
             <h3>Global Menu</h3><p>Digital menu platform for real-time updates, QR experiences and on-brand restaurant templates.</p>
             <div class="project-tags"><span>React</span><span>Redux</span><span>Storybook</span><span>Express</span></div>
-            <details class="project-more"><summary>Project details <span aria-hidden="true">＋</span></summary><p>Focus areas: component systems, role-based UX and API integrations.</p></details>
+            <details class="project-more"><summary>Project details <span aria-hidden="true">＋</span></summary><p>Product experience across reusable interfaces and API integrations.</p></details>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section" id="faq">
-      <div class="wrap faq-grid"><div><div class="eyebrow">07 / FAQ</div><h2>Questions teams <em>often ask.</em></h2><p class="lead">Clear expectations before a repository or test environment is shared.</p></div><div>{faqs.map((faq)=><details class="faq-item"><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</div></div>
+      <div class="wrap faq-grid"><div><div class="eyebrow">06 / FAQ</div><h2>Questions teams <em>often ask.</em></h2><p class="lead">A few things to know before starting an engineering engagement.</p></div><div>
+        {faqs.map((faq) => <details class="faq-item"><summary>{faq.q}</summary><p>{faq.a}</p></details>)}
+      </div></div>
     </section>
 
-    <section class="cta-band"><div class="wrap"><div class="eyebrow">START A CONVERSATION</div><h2>Build with AI. Launch with <em>more confidence.</em></h2><p>Tell AppGuardHQ what you're building, which technologies are involved and what you want reviewed. We'll help determine whether the engagement is a fit and define a sensible scope.</p><a class="button" href="/contact/">Request an assessment ↗</a></div></section>
+    <section class="cta-band"><div class="wrap"><div class="eyebrow">START A CONVERSATION</div><h2>Your AI-built app deserves <em>solid engineering.</em></h2><p>Whether you need a bug fixed, an application improved, or help getting ready for launch, tell us what you are building and where you need support. We'll help define the next step.</p><a class="button" href="/contact/">Discuss your application ↗</a></div></section>
   </main>
   <Footer />
 </BaseLayout>
