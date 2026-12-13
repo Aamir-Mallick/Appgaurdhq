@@ -5,41 +5,42 @@ import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 ---
 <BaseLayout
-  title="Get Engineering Help for Your AI-Built App | AppGuardHQ"
-  description="Tell AppGuardHQ what you are building and where you need help. Get practical support with debugging, code improvements, application security and production readiness."
+  title="Contact AppGuardHQ | Get Engineering Help"
+  description="Tell AppGuardHQ what you need help with. Get practical engineering support for debugging, code improvements, application security and production readiness."
   canonical="https://appguardhq.com/contact/"
 >
   <a class="skip-link" href="#main-content">Skip to content</a>
   <Header />
-  <main id="main-content">
-    <section class="page-hero wrap">
-      <div class="eyebrow">START A PROJECT</div>
-      <h1>Tell us what you're <em>building.</em></h1>
-      <p class="lead">Share the problem, the app and the outcome you need. We'll review your enquiry and reply by email to discuss fit, scope, timeline and pricing before any work begins.</p>
+  <main id="main-content" class="editorial-page contact-editorial">
+    <section class="editorial-hero wrap contact-hero">
+      <div class="new-eyebrow">GET IN TOUCH</div>
+      <h1>Tell us what you <em>need help with.</em></h1>
+      <p class="editorial-lead">A bug to fix, an app to improve, or a product you’re getting ready to launch? Tell us a little about it. We’ll take it from there.</p>
     </section>
 
-    <section class="content-section">
-      <div class="wrap contact-layout">
-        <div class="contact-intro">
-          <div class="eyebrow">HOW IT STARTS</div>
-          <h2>A clear first step. <em>No commitment.</em></h2>
-          <p>Whether you need a bug fixed, an existing app improved, a security review or help preparing for launch, tell us a little about it.</p>
-          <ol class="contact-steps">
-            <li><span>01</span><div><strong>Share the context</strong><p>Tell us about the product, stack and issue or goal.</p></div></li>
-            <li><span>02</span><div><strong>We review your enquiry</strong><p>We'll reply to clarify the problem and confirm whether we're a fit.</p></div></li>
-            <li><span>03</span><div><strong>Agree the scope</strong><p>Deliverables, access, timeline and pricing are agreed before work starts.</p></div></li>
-          </ol>
-          <div class="contact-direct">
+    <section class="contact-editorial-body">
+      <div class="wrap contact-editorial-grid">
+        <aside class="contact-editorial-aside">
+          <div class="new-eyebrow">A SIMPLE FIRST STEP</div>
+          <h2>Good work starts with <em>a conversation.</em></h2>
+          <p>Share the essentials and we’ll review your enquiry. If it looks like a fit, we’ll follow up by email to discuss the problem, scope, timing and pricing before any work begins.</p>
+          <div class="contact-assurance-list">
+            <div><span>01</span><p><strong>No commitment</strong> — sending an enquiry doesn’t commit you to a project.</p></div>
+            <div><span>02</span><p><strong>Clear scope</strong> — work, access and deliverables are agreed in advance.</p></div>
+            <div><span>03</span><p><strong>Direct response</strong> — we’ll reply to the work email you provide.</p></div>
+          </div>
+          <div class="contact-email-note">
             <span>Prefer email?</span>
             <a href="mailto:contact@appguardhq.com">contact@appguardhq.com ↗</a>
           </div>
-        </div>
+        </aside>
 
-        <div class="service-cta contact-form-card">
-          <h2>Tell us about your application</h2>
-          <p class="form-intro">Fields marked * are required. Please don't include passwords, API keys, private keys, production credentials or real customer data.</p>
+        <div class="contact-editorial-card">
+          <div class="new-eyebrow">PROJECT ENQUIRY</div>
+          <h2>How can we help?</h2>
+          <p class="contact-form-intro">Just three details. Please don’t include passwords, API keys, private keys, production credentials or real customer data.</p>
           <form
-            class="enquiry-form"
+            class="enquiry-form contact-three-field-form"
             name="appguardhq-enquiry"
             method="POST"
             action="/contact/success/"
@@ -51,58 +52,22 @@ import "../styles/global.css";
               <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
             </p>
 
-            <div class="form-row">
-              <label for="enquiry-name">Your name *</label>
-              <input id="enquiry-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required />
+            <div class="contact-input-group">
+              <label for="enquiry-name">Your name <span>*</span></label>
+              <input id="enquiry-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
             </div>
-            <div class="form-row">
-              <label for="enquiry-email">Work email *</label>
+            <div class="contact-input-group">
+              <label for="enquiry-email">Work email <span>*</span></label>
               <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
             </div>
-            <div class="form-row">
-              <label for="enquiry-company">Company or project name</label>
-              <input id="enquiry-company" name="company" type="text" autocomplete="organization" placeholder="Your company or product" />
+            <div class="contact-input-group">
+              <label for="enquiry-help">What do you need help with? <span>*</span></label>
+              <textarea id="enquiry-help" name="project-details" rows="6" placeholder="Tell us about your app, what isn’t working, or what you’re trying to achieve..." required></textarea>
             </div>
-            <div class="form-row">
-              <label for="enquiry-url">Application URL</label>
-              <input id="enquiry-url" name="application-url" type="url" placeholder="https://yourapp.com" />
-            </div>
-            <div class="form-row">
-              <label for="enquiry-help">What do you need help with? *</label>
-              <select id="enquiry-help" name="help-type" required>
-                <option value="" selected disabled>Select the closest match</option>
-                <option>Debugging and fixing issues</option>
-                <option>Code quality or performance improvement</option>
-                <option>Application security review</option>
-                <option>Production readiness or launch support</option>
-                <option>Ongoing engineering support</option>
-                <option>Not sure yet</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <label for="enquiry-stack">Tools and technology stack</label>
-              <input id="enquiry-stack" name="technology-stack" type="text" placeholder="e.g. Lovable, React, Supabase, Node.js" />
-            </div>
-            <div class="form-row">
-              <label for="enquiry-details">What are you building, and what do you need? *</label>
-              <textarea id="enquiry-details" name="project-details" rows="5" placeholder="Describe the app, the issue you're facing or the outcome you're aiming for..." required></textarea>
-            </div>
-            <div class="form-row">
-              <label for="enquiry-timeline">Target timeline</label>
-              <select id="enquiry-timeline" name="target-timeline">
-                <option value="">Select if known</option>
-                <option>As soon as possible</option>
-                <option>Within 1–2 weeks</option>
-                <option>Within a month</option>
-                <option>Just exploring options</option>
-              </select>
-            </div>
-            <label class="form-consent">
-              <input type="checkbox" name="privacy-consent" value="accepted" required />
-              <span>I agree that AppGuardHQ may use these details to respond to my enquiry. See the <a href="/privacy/">Privacy Policy</a>. *</span>
-            </label>
-            <button class="button button-primary form-submit" type="submit">Send project enquiry <span aria-hidden="true">↗</span></button>
-            <p class="form-footnote">Your enquiry is used to respond to your request. We'll agree on any project access or file sharing separately.</p>
+
+            <p class="contact-privacy-note">Your details will only be used to respond to your enquiry. Read our <a href="/privacy/">Privacy Policy</a>.</p>
+            <button class="new-btn contact-submit" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+            <p class="contact-form-footnote">We’ll discuss any project access or file sharing separately. Never send credentials through this form.</p>
           </form>
         </div>
       </div>
@@ -116,8 +81,8 @@ import "../styles/global.css";
     enquiryForm?.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const submitButton = enquiryForm.querySelector<HTMLButtonElement>(".form-submit");
-      const originalButtonText = submitButton?.textContent ?? "Send project enquiry";
+      const submitButton = enquiryForm.querySelector<HTMLButtonElement>(".contact-submit");
+      const originalButtonText = submitButton?.textContent ?? "Send enquiry";
       enquiryForm.querySelector<HTMLElement>(".form-submit-error")?.remove();
 
       if (submitButton) {
@@ -142,7 +107,7 @@ import "../styles/global.css";
         if (!response.ok) throw new Error("Form submission failed");
 
         const successMessage = document.createElement("div");
-        successMessage.className = "form-success-message";
+        successMessage.className = "contact-form-success";
         successMessage.setAttribute("role", "status");
         successMessage.setAttribute("aria-live", "polite");
 
@@ -150,10 +115,10 @@ import "../styles/global.css";
         heading.textContent = "Thanks for getting in touch.";
 
         const message = document.createElement("p");
-        message.textContent = "Your project enquiry has been submitted. We'll review the details and reply to the email address you provided.";
+        message.textContent = "Your enquiry has been submitted. We’ll review it and reply to the work email you provided.";
 
         const note = document.createElement("p");
-        note.textContent = "If you don't hear back, you can also email contact@appguardhq.com.";
+        note.textContent = "If you don’t hear back, you can also email contact@appguardhq.com.";
 
         successMessage.append(heading, message, note);
         enquiryForm.replaceWith(successMessage);
@@ -161,7 +126,7 @@ import "../styles/global.css";
         const errorMessage = document.createElement("p");
         errorMessage.className = "form-submit-error";
         errorMessage.setAttribute("role", "alert");
-        errorMessage.textContent = "We couldn't submit your enquiry. Please try again, or email contact@appguardhq.com.";
+        errorMessage.textContent = "We couldn’t submit your enquiry. Please try again, or email contact@appguardhq.com.";
         enquiryForm.prepend(errorMessage);
 
         if (submitButton) {
@@ -171,5 +136,43 @@ import "../styles/global.css";
       }
     });
   </script>
-
 </BaseLayout>
+
+<style>
+  .contact-hero{padding-bottom:clamp(55px,7vw,85px)}
+  .contact-editorial-body{padding:clamp(58px,7vw,88px) 0;background:var(--tint);border-block:1px solid #dde4f6}
+  .contact-editorial-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:start}
+  .contact-editorial-aside{padding-top:10px}
+  .contact-editorial-aside h2{max-width:440px;margin:18px 0 15px;font-size:clamp(39px,4.2vw,55px);line-height:1.08;letter-spacing:-.065em}
+  .contact-editorial-aside h2 em{color:var(--blue);font-family:Georgia,"Times New Roman",serif;font-weight:400}
+  .contact-editorial-aside>p{max-width:440px;color:#586277;font-size:15px;line-height:1.8}
+  .contact-assurance-list{display:grid;gap:0;margin-top:30px}
+  .contact-assurance-list>div{display:grid;grid-template-columns:37px 1fr;gap:12px;padding:17px 0;border-top:1px solid #d6deef}
+  .contact-assurance-list>div:last-child{border-bottom:1px solid #d6deef}
+  .contact-assurance-list>div>span{color:var(--blue);font:13px var(--mono)}
+  .contact-assurance-list p{margin:0;color:#586277;font-size:13px;line-height:1.65}
+  .contact-assurance-list strong{color:var(--ink)}
+  .contact-email-note{display:grid;gap:8px;margin-top:28px}
+  .contact-email-note>span{color:#778094;font-size:12px}
+  .contact-email-note a{color:var(--blue);font-size:15px;font-weight:650}
+  .contact-editorial-card{padding:clamp(25px,3.5vw,42px);border:1px solid var(--rule);border-radius:17px;background:#fff;box-shadow:0 14px 40px #172b5810}
+  .contact-editorial-card h2{margin:17px 0 10px;font-size:clamp(29px,3vw,37px);letter-spacing:-.055em}
+  .contact-form-intro{margin:0 0 27px;color:#667085;font-size:13px;line-height:1.7}
+  .contact-three-field-form{display:grid;gap:21px}
+  .contact-input-group{display:grid;gap:8px}
+  .contact-input-group label{color:var(--ink);font-size:14px;font-weight:620}
+  .contact-input-group label span{color:var(--blue)}
+  .contact-input-group input,.contact-input-group textarea{width:100%;min-width:0;padding:14px 15px;border:1px solid #cbd0db;border-radius:9px;background:#fff;color:var(--ink);font:400 15px/1.55 Geist,Arial,sans-serif;transition:border-color .2s,box-shadow .2s}
+  .contact-input-group input::placeholder,.contact-input-group textarea::placeholder{color:#9299a7}
+  .contact-input-group input:focus,.contact-input-group textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #194fff1a}
+  .contact-input-group textarea{min-height:155px;resize:vertical}
+  .contact-privacy-note,.contact-form-footnote{margin:0;color:#778094;font-size:12px;line-height:1.65}
+  .contact-privacy-note a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+  .contact-submit{width:100%;border:0;cursor:pointer;font:600 15px inherit}
+  .contact-submit:disabled{opacity:.65;cursor:wait}
+  .contact-form-success{padding:27px;border:1px solid #cbd7ff;border-radius:12px;background:#f0f4ff;color:var(--ink)}
+  .contact-form-success h3{margin:0;font-size:24px;letter-spacing:-.04em}
+  .contact-form-success p{margin:11px 0 0;color:#586277;font-size:14px;line-height:1.7}
+  @media(max-width:800px){.contact-editorial-grid{grid-template-columns:1fr;gap:38px}.contact-editorial-aside h2{max-width:620px}}
+  @media(max-width:600px){.contact-editorial-body{padding-block:48px}.contact-editorial-card{padding:22px;border-radius:14px}.contact-editorial-aside h2{font-size:42px}.contact-input-group input,.contact-input-group textarea{padding:13px}.contact-submit{min-height:52px}}
+</style>

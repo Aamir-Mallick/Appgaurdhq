@@ -3,17 +3,37 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import "../../styles/global.css";
+const capabilities = [
+  ["01","Debugging","Trace and fix broken features, authentication issues, API errors and application bugs."],
+  ["02","Code & performance","Improve code quality, simplify complex code and investigate slow pages or API calls."],
+  ["03","Security reviews","Review authentication, authorization, access controls, configuration and potential data exposure."],
+  ["04","Launch support","Test important user journeys, review deployment readiness and identify issues before launch."]
+];
 const services = [
-  { title:"AI-built application audit", desc:"A scoped review of an application created with AI-assisted development tools, focusing on relevant security and release risks.", href:"/services/ai-built-app-audit/" },
-  { title:"Lovable application review", desc:"Review the application behind a Lovable build, including relevant Supabase policies, authentication and application boundaries.", href:"/services/lovable-security-review/" },
-  { title:"Replit application review", desc:"Review relevant API routes, secrets handling, authorization and deployment configuration in a Replit application.", href:"/services/replit-security-review/" },
-  { title:"Supabase security review", desc:"Assess database policies, storage access, authentication integration and exposed data paths within the agreed scope.", href:"/services/supabase-security-review/" }
+  { title:"AI-built application audit", desc:"A scoped review of an application created with AI-assisted development tools, focusing on relevant security and release risks.", href:"/services/ai-built-app-audit/", label:"For AI-built products" },
+  { title:"Lovable application review", desc:"Review the application behind a Lovable build, including relevant Supabase policies, authentication and application boundaries.", href:"/services/lovable-security-review/", label:"Lovable" },
+  { title:"Replit application review", desc:"Review relevant API routes, secrets handling, authorization and deployment configuration in a Replit application.", href:"/services/replit-security-review/", label:"Replit" },
+  { title:"Supabase security review", desc:"Assess database policies, storage access, authentication integration and exposed data paths within the agreed scope.", href:"/services/supabase-security-review/", label:"Supabase" }
 ];
 ---
-<BaseLayout title="Application Security Services | AppGuardHQ" description="Explore AppGuardHQ application security and production-readiness review services." canonical="https://appguardhq.com/services/">
+<BaseLayout title="Application Engineering & Security Services | AppGuardHQ" description="AppGuardHQ helps teams debug, improve, review and prepare AI-built applications for production." canonical="https://appguardhq.com/services/">
   <a class="skip-link" href="#main-content">Skip to content</a><Header />
-  <main id="main-content">
-    <section class="page-hero wrap"><div class="eyebrow">SERVICES</div><h1>Practical reviews for <em>modern applications.</em></h1><p class="lead">Choose a starting point based on how your application was built and which parts of the system need attention. Final coverage is always confirmed during scoping.</p></section>
-    <section class="content-section"><div class="wrap"><div class="card-grid">{services.map((service,index)=><article class="card"><span class="card-index">0{index+1} / SERVICE</span><h3>{service.title}</h3><p>{service.desc}</p><p><a class="text-link" href={service.href}>View service ↗</a></p></article>)}</div></div></section>
-  </main><Footer />
+  <main id="main-content" class="editorial-page">
+    <section class="editorial-hero wrap">
+      <div class="new-eyebrow">APPGUARDHQ SERVICES</div>
+      <h1>Practical engineering for <em>modern applications.</em></h1>
+      <p class="editorial-lead">Whether your AI-built app is stuck, slow, needs a security review or is approaching launch, get focused engineering support for the next step.</p>
+      <a class="new-btn" href="/contact/">Tell us about your app <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="editorial-section wrap">
+      <div class="editorial-section-heading"><div class="new-eyebrow">HOW WE CAN HELP</div><h2>What’s holding your app <em>back?</em></h2></div>
+      <div class="capability-grid">{capabilities.map((item)=><article class="capability-card"><span>{item[0]} / SERVICE</span><h3>{item[1]}</h3><p>{item[2]}</p></article>)}</div>
+    </section>
+    <section class="editorial-band">
+      <div class="wrap editorial-section-heading"><div class="new-eyebrow">PLATFORM-SPECIFIC REVIEWS</div><h2>Start with the platform <em>you built on.</em></h2><p>Choose a relevant starting point. Final review coverage is always confirmed during scoping.</p></div>
+      <div class="wrap platform-service-grid">{services.map((service,index)=><article class="platform-service-card"><span>0{index+1} / {service.label.toUpperCase()}</span><h3>{service.title}</h3><p>{service.desc}</p><a class="new-textlink" href={service.href}>View service <b aria-hidden="true">↗</b></a></article>)}</div>
+    </section>
+    <section class="editorial-cta"><div class="wrap editorial-cta-inner"><div><div class="new-eyebrow">NOT SURE WHERE TO START?</div><h2>Tell us what you’re <em>building.</em></h2><p>Describe the app, the issue and what you want to achieve. We’ll discuss scope before any work begins.</p></div><a class="new-btn" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <Footer />
 </BaseLayout>
