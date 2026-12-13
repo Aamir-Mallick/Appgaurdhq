@@ -426,3 +426,65 @@ body{background:var(--paper);color:var(--ink);font-family:Geist,"DM Sans",Arial,
 .new-project-card-bottom a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:850px){.new-project-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.new-project-cards{grid-template-columns:1fr}.new-project-card{min-height:0;padding:22px}.new-work-heading h2{font-size:40px}}
+
+
+/* Fix selected-work card cascade: legacy row-grid styles must not apply to cards */
+.new-projects .new-project-card{
+  display:flex;
+  flex-direction:column;
+  grid-template-columns:none;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:0;
+  min-width:0;
+  width:100%;
+  box-sizing:border-box;
+}
+.new-projects .new-project-card .new-project-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+}
+.new-projects .new-project-card .new-project-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+}
+.new-projects .new-project-card h3{
+  display:block;
+  width:100%;
+  margin:0 0 12px;
+}
+.new-projects .new-project-card>p{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0 0 24px;
+  text-align:left;
+  overflow-wrap:break-word;
+}
+.new-projects .new-project-card .new-project-card-bottom{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  margin-top:auto;
+}
+.new-projects .new-project-card .new-project-card-bottom small{
+  display:block;
+  max-width:58%;
+  text-align:left;
+  grid-column:auto;
+}
+@media(max-width:850px){
+  .new-projects .new-project-card{grid-template-columns:none;gap:0}
+  .new-projects .new-project-card .new-project-card-bottom small{grid-column:auto}
+}
+@media(max-width:600px){
+  .new-projects .new-project-card{grid-template-columns:none;gap:0}
+}
