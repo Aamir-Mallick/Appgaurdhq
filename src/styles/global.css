@@ -406,3 +406,23 @@ body{background:var(--paper);color:var(--ink);font-family:Geist,"DM Sans",Arial,
 .new-logos span:nth-child(6):before{width:11px;height:15px;border-radius:2px 8px 2px 8px}
 .new-logos span:nth-child(7):before{width:10px;height:10px;border-radius:2px;box-shadow:8px 8px 0 -1px currentColor}
 @media(max-width:680px){.new-logos span{font-size:16px}.new-project-icon{width:42px;height:42px;flex-basis:42px}}
+
+
+/* Selected work cards */
+.new-work-heading{margin-bottom:34px}
+.new-work-heading h2{margin:16px 0 12px;font-size:clamp(38px,5vw,58px);line-height:1.08;letter-spacing:-.065em}
+.new-work-heading h2 em{color:var(--blue);font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.new-work-heading>p{max-width:580px;color:var(--muted);font-size:16px;line-height:1.7}
+.new-project-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.new-project-card{display:flex;flex-direction:column;min-height:280px;padding:25px;border:1px solid var(--rule);border-radius:16px;background:#fff;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.new-project-card:hover{transform:translateY(-3px);border-color:#b8c8ff;box-shadow:0 12px 35px rgba(20,42,100,.07)}
+.new-project-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:24px}
+.new-project-type{color:var(--blue);font:600 10px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.new-project-card h3{margin:0 0 11px;font-size:25px;letter-spacing:-.045em}
+.new-project-card>p{margin:0 0 24px;color:var(--muted);font-size:14px;line-height:1.7}
+.new-project-card-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:17px;border-top:1px solid var(--rule)}
+.new-project-card-bottom small{max-width:58%;color:#778094;font-size:11px;line-height:1.5}
+.new-project-card-bottom a{flex-shrink:0;color:var(--blue);font-size:12px;font-weight:650;text-decoration:none}
+.new-project-card-bottom a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){.new-project-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.new-project-cards{grid-template-columns:1fr}.new-project-card{min-height:0;padding:22px}.new-work-heading h2{font-size:40px}}
