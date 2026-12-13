@@ -1,8 +1,9 @@
 ---
 const links = [
-  { href: "/services/", label: "Services" },
-  { href: "/methodology/", label: "How we work" },
-  { href: "/about/", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/#process", label: "How it works" },
+  { href: "/#selected-work", label: "Our work" },
+  { href: "/#faq", label: "FAQ" },
 ];
 ---
 <header class="site-header">
@@ -13,15 +14,13 @@ const links = [
     </a>
     <div class="nav-links">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
-      <a href="/#selected-work">Selected work</a>
     </div>
-    <a class="nav-cta" href="/contact/">Discuss your application <span aria-hidden="true">↗</span></a>
+    <a class="nav-cta" href="/#contact">Get in touch <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </nav>
   <div class="mobile-menu" hidden>
     {links.map((link) => <a href={link.href}>{link.label}</a>)}
-    <a href="/#selected-work">Selected work</a>
-    <a href="/contact/">Discuss your application ↗</a>
+    <a href="/#contact">Get in touch ↗</a>
   </div>
 </header>
 <script>
@@ -34,7 +33,7 @@ const links = [
     if (menu) menu.hidden = expanded;
   });
   menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-    menu.hidden = true;
+    if (menu) menu.hidden = true;
     toggle?.setAttribute("aria-expanded", "false");
     toggle?.setAttribute("aria-label", "Open navigation");
   }));
