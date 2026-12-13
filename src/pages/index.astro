@@ -16,9 +16,9 @@ const steps = [
   { n: "03", title: "See what changed", text: "For a review, we walk you through findings and priorities. For a fix, we show you what changed and how we tested it." },
 ];
 const projects = [
-  { n: "01", name: "Tetrixx", text: "Supply chain dashboards that bring analytics and automated insights into one view.", stack: "Next.js · React Query · Node.js" },
-  { n: "02", name: "Starweaver", text: "Live classrooms with tools for students to collaborate and learn at their own pace.", stack: "Next.js · GraphQL · AWS" },
-  { n: "03", name: "Global Menu", text: "Digital menus that restaurants can customize and update in real time for guests scanning a QR code.", stack: "React · Redux · Express" },
+  { n: "01", name: "TetriXX AI", url: "https://tetrixx.ai/", text: "AI-powered freight audit and supply chain cost intelligence. Its products help teams analyse transportation spend, identify cost pressure, and understand Scope 3 freight emissions.", stack: "AI · Freight intelligence · Supply chain analytics", type: "AI & logistics" },
+  { n: "02", name: "Starweaver", url: "https://www.starweaver.com/", text: "An AI-powered learning and content platform connecting experts, enterprises, and publishers through live training, career-ready courses, and personalized learning experiences.", stack: "EdTech · AI learning · Enterprise training", type: "Learning platform" },
+  { n: "03", name: "Poolfish", url: "https://poolfish.xyz/calculators/uniswap", text: "A workspace for DeFi liquidity providers to discover pools, analyse and track positions, and calculate Uniswap liquidity pool fees across networks, token pairs, and fee tiers.", stack: "DeFi · Uniswap · Liquidity analytics", type: "DeFi tools" },
 ];
 const faqs = [
   { q: "Can you work with my AI builder?", a: "We work with founders, startups, and agencies using Lovable, Bolt, Replit, Cursor, Windsurf, v0, and other tools. Let us know how you built your app so we can confirm what’s possible with your setup." },
@@ -115,9 +115,12 @@ const serviceSchema = {
     </section>
 
     <section class="new-section wrap" id="selected-work">
-      <div class="new-section-intro"><div class="new-eyebrow">OUR WORK</div><h2>Products we’ve<br /><em>worked on.</em></h2></div>
-      <div class="new-projects">
-        {projects.map((project) => <article><div class="new-project-name"><span class="new-project-icon" aria-hidden="true">{project.name === "Tetrixx" ? <svg viewBox="0 0 32 32"><path d="m16 3 9 5v10l-9 5-9-5V8zM7 8l9 5 9-5M16 13v10m-9-5-4 2v8l7 3 6-3 6 3 7-3v-8l-4-2" /></svg> : project.name === "Starweaver" ? <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M16 4v9m12 3h-9M16 28v-9M4 16h9" /></svg> : <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 6 8 6 12s-2 8-6 12c-4-4-6-8-6-12s2-8 6-12Z" /></svg>}</span><h3>{project.name}</h3></div><p>{project.text}</p><small>{project.stack}</small></article>)}
+      <div class="new-work-heading"><div class="new-eyebrow">SELECTED WORK</div><h2>Products we’ve <em>worked on.</em></h2><p>A few products and platforms across logistics, learning, and decentralised finance.</p></div>
+      <div class="new-projects new-project-cards">
+        {projects.map((project) => <article class="new-project-card">
+          <div class="new-project-card-top"><span class="new-project-icon" aria-hidden="true">{project.name === "TetriXX AI" ? <svg viewBox="0 0 32 32"><path d="m16 3 9 5v10l-9 5-9-5V8zM7 8l9 5 9-5M16 13v10m-9-5-4 2v8l7 3 6-3 6 3 7-3v-8l-4-2" /></svg> : project.name === "Starweaver" ? <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M16 4v9m12 3h-9M16 28v-9M4 16h9" /></svg> : <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 6 8 6 12s-2 8-6 12c-4-4-6-8-6-12s2-8 6-12Z" /></svg>}</span><span class="new-project-type">{project.type}</span></div>
+          <h3>{project.name}</h3><p>{project.text}</p><div class="new-project-card-bottom"><small>{project.stack}</small><a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} website`}>Visit website <span aria-hidden="true">↗</span></a></div>
+        </article>)}
       </div>
     </section>
 
