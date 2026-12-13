@@ -11,18 +11,32 @@ const areas = [
   ["Critical product flows","Payments, webhooks, account changes and other business-critical workflows selected during scoping."],
   ["Operational readiness","Logging and error visibility, dependency and maintainability concerns, and agreed release-readiness checks."]
 ];
+const steps = [
+  ["Scope before access","Document the target application, authorized environments, systems in scope, excluded activities, access requirements, deliverables and timing. No testing outside agreed boundaries is performed."],
+  ["Review the agreed areas","Assess the selected application areas based on the architecture, technologies and access provided. The exact checks are confirmed during scoping."],
+  ["Document findings","Explain affected areas, supporting evidence, potential impact, severity rationale, recommended next steps and relevant limitations. Unverified concerns are labelled as such."],
+  ["Walk through priorities","Review the report together and clarify findings. Remediation or retesting is not automatic; it requires a separate scope and approval."]
+];
 ---
 <BaseLayout title="Review Methodology | AppGuardHQ" description="Understand AppGuardHQ's scoped process for application security and production-readiness reviews." canonical="https://appguardhq.com/methodology/">
   <a class="skip-link" href="#main-content">Skip to content</a><Header />
-  <main id="main-content">
-    <section class="page-hero wrap"><div class="eyebrow">OUR METHODOLOGY</div><h1>A review process built on <em>scope, evidence and clarity.</em></h1><p class="lead">The exact checks depend on the application architecture, technologies, access and engagement scope. These are common review areas, not a promise that every item is included in every engagement.</p></section>
-    <section class="content-section"><div class="wrap content-narrow">
-      <h2>1. Scope before access</h2><p>Before review work begins, AppGuardHQ documents the target application, authorized environments, systems in scope, excluded activities, access requirements, deliverables and timing. No testing outside the agreed boundaries is performed.</p>
-      <h2>2. Review the agreed areas</h2><div class="risk-grid">{areas.map((area,index)=><article class="risk-card"><div class="risk-icon">0{index+1}</div><h3>{area[0]}</h3><p>{area[1]}</p></article>)}</div>
-      <h2>3. Document findings</h2><p>Where a finding is identified, the report aims to explain the affected area, supporting evidence, potential impact, severity rationale, recommended next step and relevant limitations. Unverified concerns are labelled as such rather than presented as confirmed vulnerabilities.</p>
-      <h2>4. Walk through priorities</h2><p>The engagement concludes with a report walkthrough and an opportunity to clarify findings. Remediation or retesting is not automatic; it requires a separate scope and approval.</p>
-      <h2>Important limitations</h2><p>A scoped application review is a point-in-time assessment. It is not a guarantee of security, formal penetration test, compliance attestation or certification unless a separate engagement explicitly defines those services and qualifications.</p>
-      <div class="service-cta"><h3>Need a review for your stack?</h3><p>Share the platform, architecture and key user flows so the scope can be assessed before work starts.</p><a class="button button-primary" href="/contact/">Discuss scope ↗</a></div>
-    </div></section>
-  </main><Footer />
+  <main id="main-content" class="editorial-page">
+    <section class="editorial-hero wrap">
+      <div class="new-eyebrow">OUR METHODOLOGY</div>
+      <h1>A review process built on <em>scope, evidence and clarity.</em></h1>
+      <p class="editorial-lead">A structured, transparent process that starts with agreed boundaries and ends with findings your team can understand and prioritize.</p>
+      <p class="editorial-caveat">The exact checks depend on application architecture, technologies, access and engagement scope. These are common review areas, not a promise that every item is included in every engagement.</p>
+    </section>
+    <section class="editorial-band">
+      <div class="wrap editorial-section-heading"><div class="new-eyebrow">THE PROCESS</div><h2>Know what happens <em>at every step.</em></h2></div>
+      <div class="wrap methodology-steps">{steps.map((step,index)=><article class="method-step"><span class="method-number">0{index+1}</span><div><h3>{step[0]}</h3><p>{step[1]}</p></div></article>)}</div>
+    </section>
+    <section class="editorial-section wrap">
+      <div class="editorial-section-heading"><div class="new-eyebrow">COMMON REVIEW AREAS</div><h2>Look at the parts that <em>matter.</em></h2><p>Review coverage is selected for the application and confirmed before work begins.</p></div>
+      <div class="review-area-grid">{areas.map((area,index)=><article class="review-area-card"><span>0{index+1} / REVIEW AREA</span><h3>{area[0]}</h3><p>{area[1]}</p></article>)}</div>
+    </section>
+    <section class="editorial-limit wrap"><div class="new-eyebrow">IMPORTANT LIMITATIONS</div><h2>A scoped review is a <em>point-in-time assessment.</em></h2><p>It is not a guarantee of security, formal penetration test, compliance attestation or certification unless a separate engagement explicitly defines those services and qualifications.</p></section>
+    <section class="editorial-cta"><div class="wrap editorial-cta-inner"><div><div class="new-eyebrow">HAVE A PROJECT IN MIND?</div><h2>Start with a clear <em>scope.</em></h2><p>Share your platform, architecture and key user flows so the work can be assessed before it starts.</p></div><a class="new-btn" href="/contact/">Discuss scope <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <Footer />
 </BaseLayout>
