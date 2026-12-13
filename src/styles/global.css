@@ -386,3 +386,23 @@ body{background:var(--paper);color:var(--ink);font-family:Geist,"DM Sans",Arial,
 @media(max-width:680px){.wrap{width:89.5%}.nav{height:70px}.nav-links,.nav-cta{display:none}.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;border:1px solid var(--rule);border-radius:6px;background:transparent}.menu-toggle span{width:16px;height:1px;margin:auto;background:var(--ink)}.new-hero-inner{min-height:0;display:block;padding-block:53px 0}.new-hero-copy{width:100%;text-align:center}.new-hero-copy .new-eyebrow,.new-actions{justify-content:center}.new-hero h1{font-size:clamp(49px,11vw,68px);margin:18px 0}.new-hero-copy>p{max-width:440px;margin-inline:auto;font-size:17px}.new-actions{gap:9px;margin-top:23px}.new-btn{min-height:49px;padding:0 16px;font-size:14px}.rocket-art{position:relative;top:auto;right:auto;width:112%;max-width:560px;margin:8px 0 -12px;left:50%;transform:translateX(-50%)}.new-platforms{display:block;padding-block:23px}.new-platforms>p br{display:none}.new-platforms>p{margin-bottom:17px}.new-logos{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:15px;font-size:19px}.new-section{padding-block:66px}.new-section-intro h2{font-size:clamp(41px,9vw,52px)}.new-services{grid-template-columns:1fr;gap:11px;margin-top:30px}.new-service-card{min-height:0;padding:23px}.new-sigil{margin-bottom:22px}.new-service-card p{font-size:14px}.new-textlink{padding-top:18px}.new-steps{margin-top:0}.new-steps article{grid-template-columns:55px 1fr;gap:15px;padding:19px 0}.new-steps article>span{font-size:28px}.new-steps h3{font-size:19px}.new-projects{margin-top:28px}.new-projects article{grid-template-columns:1fr;gap:11px;padding-block:22px}.new-project-name h3{font-size:23px}.new-projects small{grid-column:auto}.new-questions summary{font-size:16px;padding:18px 0}.new-questions details p{font-size:13px}.new-contact{padding-block:65px}.new-invitation h2{font-size:49px;margin:17px 0}.new-invitation>p{font-size:16px}.new-enquiry-form{padding:21px;border-radius:14px}.new-pair{grid-template-columns:1fr;gap:15px}.footer-main{grid-template-columns:1fr;gap:22px}.footer-contact{justify-self:start}.footer-email{white-space:normal}.footer-bottom{flex-direction:column;gap:9px}}
 @media(prefers-reduced-motion:reduce){.new-service-card,.new-btn,.new-textlink b{transition:none!important}}
 
+
+
+/* Inline icon system for the light editorial refresh */
+.new-sigil svg{display:block;width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.new-project-name{display:flex;align-items:center;gap:15px}
+.new-project-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--tint);color:var(--blue)}
+.new-project-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.new-project-name h3{margin:0}
+.new-service-card{color:inherit;text-decoration:none}
+.new-service-card .new-textlink{color:var(--blue)}
+.new-logos span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.new-logos span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:currentColor;opacity:.9}
+.new-logos span:first-child:before{width:13px;height:13px;border-radius:2px 8px 2px 8px}
+.new-logos span:nth-child(2):before{width:12px;height:12px;transform:rotate(45deg);border-radius:2px}
+.new-logos span:nth-child(3):before{width:11px;height:11px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.new-logos span:nth-child(4):before{width:12px;height:12px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.new-logos span:nth-child(5):before{width:14px;height:8px;border-radius:8px 2px 8px 2px}
+.new-logos span:nth-child(6):before{width:11px;height:15px;border-radius:2px 8px 2px 8px}
+.new-logos span:nth-child(7):before{width:10px;height:10px;border-radius:2px;box-shadow:8px 8px 0 -1px currentColor}
+@media(max-width:680px){.new-logos span{font-size:16px}.new-project-icon{width:42px;height:42px;flex-basis:42px}}
